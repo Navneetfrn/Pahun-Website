@@ -30,6 +30,6 @@ Brand colours: #B83A24 (terracotta), #F7F5F0 (background), #EFECE4 (panels). Fon
 - Set up the `hello@pahun.in` mailbox used as the contact address.
 
 ## Hosting
-pahun.in is served by **GitHub Pages** from the `main` branch of this repository (the `CNAME` file holds the domain). Every push to `main` goes live in a minute or two. No build step.
+pahun.in is served by **GitHub Pages** from the `main` branch of this repository (the `CNAME` file holds the domain). Every push to `main` goes live in a minute or two. No build step. Keep the empty `.nojekyll` file: without it GitHub runs Jekyll, which drops the app's `_expo/` folder.
 
 `.htaccess` (Apache/GoDaddy) and `_headers` / `_redirects` (Netlify, Cloudflare Pages) are kept in case the site moves; GitHub Pages ignores them, so security headers there are not set.
