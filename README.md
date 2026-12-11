@@ -17,7 +17,7 @@ A static site: plain HTML, CSS and JavaScript, no build step needed to host it.
 Shared files: `css/site.css`, `js/site.js` (navigation, waitlist forms, map), `js/crafts.js` (craft data and India outline), `img/` (logo, icons, app screens, intro video), `site.webmanifest`, `favicon.ico`.
 
 ## The app at /app
-`app/` is the Pahun app built for the browser (from the Pahun-App repository, `npm run build:web -- ../pahun-website`). Don't edit it by hand; rebuild it. `_redirects` makes every `/app/...` address open the app, and `_headers` sets caching for its files. On a computer it shows in a phone frame; on a phone it runs full screen.
+`app/` is the Pahun app built for the browser (from the Pahun-App repository, `npm run build:web -- ../pahun-website`, which also writes `404.html` and `.nojekyll` here). Don't edit them by hand; rebuild. On a computer the app shows in a phone frame; on a phone it runs full screen. On GitHub Pages, `404.html` opens the app for deep links like `/app/discover` and sends share links like `/ananya` to `/app/ananya`; `.nojekyll` stops GitHub from dropping the app's `_expo/` folder.
 
 ## Editing
 Edit the HTML files directly, or edit `tools/build.py` (which writes all seven pages with a shared header and footer) and run `python3 tools/build.py`.
@@ -30,4 +30,6 @@ Brand colours: #B83A24 (terracotta), #F7F5F0 (background), #EFECE4 (panels). Fon
 - Set up the `hello@pahun.in` mailbox used as the contact address.
 
 ## Hosting
-pahun.in is hosted on GoDaddy. Upload the repository's files (not `tools/`, `README.md` or `.git`) to `public_html`, including `.htaccess`, which sets the security headers, HTTPS and the `/app` routes. `_headers` and `_redirects` do the same if the site is ever moved to Netlify or Cloudflare Pages.
+pahun.in is served by **GitHub Pages** from the `main` branch of this repository (the `CNAME` file holds the domain). Every push to `main` goes live in a minute or two. No build step.
+
+`.htaccess` (Apache/GoDaddy) and `_headers` / `_redirects` (Netlify, Cloudflare Pages) are kept in case the site moves; GitHub Pages ignores them, so security headers there are not set.

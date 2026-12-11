@@ -54,7 +54,8 @@
   
   <script>
 (function () {
-  var srcs = ["/app/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js","/app/_expo/static/js/web/__common-a2119b2508e58e864c9dac307554f282.js","/app/_expo/static/js/web/entry-5ba2b4c65877628a9ba029cfefe33823.js"];
+  if (window.__PAHUN_NOT_FOUND__) return;
+  var srcs = ["/app/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js","/app/_expo/static/js/web/__common-2256a71a4be82201a17f5cabebd359f5.js","/app/_expo/static/js/web/entry-6f50131adb15bf121533633c1461df39.js"];
   var framed = window.self !== window.top;
   var wide = window.matchMedia('(min-width: 700px) and (min-height: 560px) and (hover: hover)').matches;
   var off = /[?&]frame=0\b/.test(location.search);
