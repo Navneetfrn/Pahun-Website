@@ -14,6 +14,9 @@ A static site: plain HTML, CSS and JavaScript, no build step needed to host it.
 
 Shared files: `css/site.css`, `js/site.js` (navigation, waitlist forms, map), `js/crafts.js` (craft data and India outline), `img/` (logo, icons, app screens, intro video), `site.webmanifest`, `favicon.ico`.
 
+## The app at /app
+`app/` is the Pahun app built for the browser (from the Pahun-App repository, `npm run build:web -- ../pahun-website`). Don't edit it by hand; rebuild it. `_redirects` makes every `/app/...` address open the app, and `_headers` sets caching for its files. On a computer it shows in a phone frame; on a phone it runs full screen.
+
 ## Editing
 Edit the HTML files directly, or edit `tools/build.py` (which writes all seven pages with a shared header and footer) and run `python3 tools/build.py`.
 

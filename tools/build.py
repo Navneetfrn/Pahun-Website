@@ -2,7 +2,7 @@ import os
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">'
 
-NAV = [('artisans.html', 'For artisans'), ('patrons.html', 'For patrons'), ('crafts.html', 'Explore crafts'), ('melas.html', 'Melas and meets'), ('about.html', 'About')]
+NAV = [('artisans.html', 'For artisans'), ('patrons.html', 'For patrons'), ('crafts.html', 'Explore crafts'), ('melas.html', 'Melas and meets'), ('about.html', 'About'), ('/app/', 'Try the app')]
 
 def head(title, desc, search):
     return f'''<!DOCTYPE html>
@@ -52,7 +52,7 @@ CTA = '''<section class="cta"><div class="wrap">
 FOOT = '''</main>
 <footer class="ft"><div class="wrap">
   <div><img src="img/logo.png" srcset="img/logo.png 1x, img/logo@2x.png 2x" alt="pahun" width="120" height="65"><p class="mut">An app connecting India's artisans and patrons, with no middleman. Coming soon to Android and iPhone.</p></div>
-  <div><h4>PAHUN</h4><ul><li><a href="artisans.html">For artisans</a></li><li><a href="patrons.html">For patrons</a></li><li><a href="join.html">Join the waitlist</a></li></ul></div>
+  <div><h4>PAHUN</h4><ul><li><a href="artisans.html">For artisans</a></li><li><a href="patrons.html">For patrons</a></li><li><a href="join.html">Join the waitlist</a></li><li><a href="/app/">Try the app</a></li></ul></div>
   <div><h4>DISCOVER</h4><ul><li><a href="crafts.html">Explore crafts</a></li><li><a href="melas.html">Melas and meets</a></li><li><a href="about.html">About the name</a></li></ul></div>
   <div><h4>CONTACT</h4><ul><li><a href="mailto:hello@pahun.in">hello@pahun.in</a></li><li><a href="https://pahun.in">pahun.in</a></li></ul></div>
   <div class="base"><span>© 2026 Pahun</span><span>Connecting artisans &amp; patrons</span></div>

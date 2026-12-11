@@ -1,0 +1,3 @@
+# Pahun app (single-page app built from the Pahun-App repo into /app)
+/app    /app/              301
+/app/*  /app/index.html    200
