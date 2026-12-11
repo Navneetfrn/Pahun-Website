@@ -1,8 +1,11 @@
 {
 /* Set this to your form backend's URL (Formspree, Google Apps Script, etc.) when hosting on pahun.in.
-   Each sign-up is sent as a JSON POST. Left empty, sign-ups are only kept in this browser. */
+   Each sign-up is sent as a JSON POST. Left empty (and js/config.js empty), sign-ups are not sent anywhere. */
 const WAITLIST_ENDPOINT = '';
 const SITE = 'https://pahun.in';
+
+// GitHub Pages can't send X-Frame-Options, so refuse to run inside another site's frame (clickjacking).
+if (window.top !== window.self) { document.documentElement.style.visibility = 'hidden'; try { window.top.location.replace(window.location.href); } catch (e) {} }
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -178,7 +181,8 @@ $$('.wl').forEach(wl => {
     if (!f.consent.checked) return 'Please tick the box so we can contact you.';
     return '';
   };
-  const save = d => { try { const k = 'pahun-waitlist'; const a = JSON.parse(localStorage.getItem(k) || '[]'); a.push(d); localStorage.setItem(k, JSON.stringify(a)); } catch (e) {} };
+  // Names, phone numbers and emails are never kept in the browser (older versions did: clear them).
+  try { localStorage.removeItem('pahun-waitlist'); } catch (e) {}
   const done = wl.querySelector('.done'), view = wl.querySelector('.formview');
   const submit = async e => {
     e.preventDefault();
@@ -205,7 +209,6 @@ $$('.wl').forEach(wl => {
         const res = await fetch(WAITLIST_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d) });
         if (!res.ok) throw new Error();
       }
-      save(d);
       done.querySelector('h2').textContent = `Thank you, ${d.name.trim().split(/\s+/)[0]}`;
       done.querySelector('p').textContent = r === 'artisan'
         ? 'You are on the artisan waitlist. Our team will call or WhatsApp you to learn about your craft and plan a verification visit.'
