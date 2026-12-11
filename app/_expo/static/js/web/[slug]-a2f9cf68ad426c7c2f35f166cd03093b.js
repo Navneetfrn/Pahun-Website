@@ -1,1 +1,0 @@
-__d(function(g,r,i,_a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return a}});var t=r(d[0]),n=r(d[1]),u=r(d[2]);function a(){const{slug:a}=(0,t.useLocalSearchParams)(),c=(0,n.artisanBySlug)(a??'');return(0,u.jsx)(t.Redirect,{href:c?`/artisan/${c.id}`:'/explore'})}},775,[793,800,6]);
