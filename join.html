@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join the Pahun waitlist</title>
+<meta name="claude:search" content="A waitlist page for the Pahun app with a hanging sign-up card. Visitors choose patron or artisan and fill in a short form; patrons give name, email, country and favourite crafts, artisans give phone, craft, language, village and state. Like an early-access sign-up page.">
+<meta name="description" content="Join the Pahun waitlist as a patron or an artisan.">
+<meta property="og:title" content="Join the Pahun waitlist">
+<meta property="og:description" content="Join the Pahun waitlist as a patron or an artisan.">
+<meta property="og:image" content="https://pahun.in/img/pahun-intro.jpg">
+<meta property="og:url" content="https://pahun.in/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#b83a24">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="hd"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Pahun home"><img src="img/logo.png" srcset="img/logo.png 1x, img/logo@2x.png 2x" alt="pahun" width="101" height="54"></a>
+  <nav class="nav" aria-label="Main"><a href="artisans.html">For artisans</a><a href="patrons.html">For patrons</a><a href="crafts.html">Explore crafts</a><a href="melas.html">Melas and meets</a><a href="about.html">About</a></nav>
+  <a class="btn red" href="join.html">Join the waitlist</a>
+</div></header>
+<main>
+
+<section class="wrap hero" style="align-items:start">
+  <div>
+    <p class="tag">JOIN THE WAITLIST</p>
+    <h1 style="margin-top:14px">Be among the first on Pahun.</h1>
+    <p class="lede">Pahun opens soon on Android and iPhone. Join as a patron to hear the moment it opens, or as an artisan and our team will get in touch about your craft.</p>
+    <div class="g2" style="margin-top:30px;max-width:560px">
+      <div><h3>Patrons</h3><p class="mut">Follow artisans, read the story of each piece, and buy, gift or pre-order directly. <a href="patrons.html">Learn more</a></p></div>
+      <div><h3>Artisans</h3><p class="mut">Your own page, your own prices, paid in rupees, with payment held until delivery. <a href="artisans.html">Learn more</a></p></div>
+    </div>
+  </div>
+  <div><div style="position:relative;height:92px" aria-hidden="true"><svg class="thread" style="position:absolute;inset:0 0 auto" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 10 C 120 46, 280 46, 420 10" fill="none" stroke="var(--red)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+<svg style="position:absolute;left:16%;top:26px;width:24px;height:64px;overflow:visible"><g class="sw" fill="var(--gold)"><use href="#ts" x="12"/></g></svg>
+<svg style="position:absolute;left:calc(50% - 12px);top:34px;width:24px;height:64px;overflow:visible"><g class="sw sw2" fill="var(--navy)"><use href="#ts" x="12"/></g></svg>
+<svg style="position:absolute;right:16%;top:26px;width:24px;height:64px;overflow:visible"><g class="sw sw3" fill="var(--red)"><use href="#ts" x="12"/></g></svg></div><div class="wl" data-role="patron">
+<div class="formview"><h2>Join the waitlist</h2><p class="sub">Be among the first on Pahun when it opens.</p><div class="seg" role="tablist" aria-label="I am joining as">
+  <button type="button" role="tab" aria-selected="true" data-role="patron">I'm a patron</button>
+  <button type="button" role="tab" aria-selected="false" data-role="artisan">I'm an artisan</button>
+</div><form class="fP" data-role="patron" novalidate>
+  <label class="fld">Your name<input name="name" id="p-name-patron" autocomplete="name" required></label>
+  <label class="fld">Email<input name="email" id="p-email-patron" type="email" autocomplete="email" required></label>
+  <label class="fld">Country<select name="country" id="p-country-patron" autocomplete="country-name">
+    <option>India</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>United Arab Emirates</option><option>Singapore</option><option>Germany</option><option>France</option><option>Other</option>
+  </select></label>
+  <div class="fld">Crafts you love <small>Optional</small><div class="chips crafts-love"></div></div>
+  <label class="ok"><input type="checkbox" name="consent" required> Email me when Pahun opens. I can unsubscribe any time.</label>
+  <button class="go" type="submit">Join as a patron</button>
+  <p class="err" role="alert"></p>
+</form><form class="fA" data-role="artisan" novalidate hidden>
+  <label class="fld">Your name<input name="name" id="a-name-patron" autocomplete="name" required></label>
+  <div class="fld">Phone (WhatsApp)<div class="ph"><input name="cc" value="+91" aria-label="Country code" inputmode="tel"><input name="phone" id="a-phone-patron" type="tel" autocomplete="tel-national" inputmode="numeric" required aria-label="Phone number"></div></div>
+  <div class="row">
+    <label class="fld">Your craft<input name="craft" id="a-craft-patron" list="cl-patron" placeholder="e.g. Madhubani painting" required></label>
+    <label class="fld">Language you prefer<select name="language" id="a-lang-patron"><option>Hindi</option><option>English</option><option>Maithili</option><option>Bengali</option><option>Odia</option><option>Gujarati</option><option>Kannada</option><option>Marathi</option><option>Tamil</option><option>Telugu</option><option>Malayalam</option><option>Punjabi</option><option>Kashmiri</option><option>Urdu</option><option>Other</option></select></label>
+  </div>
+  <div class="row">
+    <label class="fld">Village or town<input name="place" id="a-place-patron" required></label>
+    <label class="fld">State<input name="state" id="a-state-patron" list="sl-patron" required></label>
+  </div>
+  <label class="fld">Email <small>Optional</small><input name="email" id="a-email-patron" type="email" autocomplete="email"></label>
+  <label class="ok"><input type="checkbox" name="consent" required> Pahun may call or WhatsApp me about joining and arrange a verification visit.</label>
+  <button class="go" type="submit">Join as an artisan</button>
+  <p class="err" role="alert"></p>
+  <datalist class="cl" id="cl-patron"></datalist><datalist class="sl" id="sl-patron"></datalist>
+</form></div>
+<div class="done" hidden>
+  <div class="tickc"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h2>You're on the list</h2><p></p>
+  <div class="share" data-share="Pahun connects India's artisans directly with patrons. Join the waitlist:"><a class="wa" href="#" target="_blank" rel="noopener">Share on WhatsApp</a><button type="button" class="cp">Copy link</button></div>
+  <button type="button" class="again">Add another sign-up</button>
+</div></div></div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">
+  <div><img src="img/logo.png" srcset="img/logo.png 1x, img/logo@2x.png 2x" alt="pahun" width="120" height="65"><p class="mut">An app connecting India's artisans and patrons, with no middleman. Coming soon to Android and iPhone.</p></div>
+  <div><h4>PAHUN</h4><ul><li><a href="artisans.html">For artisans</a></li><li><a href="patrons.html">For patrons</a></li><li><a href="join.html">Join the waitlist</a></li></ul></div>
+  <div><h4>DISCOVER</h4><ul><li><a href="crafts.html">Explore crafts</a></li><li><a href="melas.html">Melas and meets</a></li><li><a href="about.html">About the name</a></li></ul></div>
+  <div><h4>CONTACT</h4><ul><li><a href="mailto:hello@pahun.in">hello@pahun.in</a></li><li><a href="https://pahun.in">pahun.in</a></li></ul></div>
+  <div class="base"><span>© 2026 Pahun</span><span>Connecting artisans &amp; patrons</span></div>
+</div></footer>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><g id="ts"><line x1="0" y1="0" x2="0" y2="14" stroke="var(--gold)" stroke-width="1.5"/><circle cx="0" cy="18" r="6"/><rect x="-3" y="23" width="6" height="5" rx="1" fill="var(--navy)"/><path d="M-4 28 L4 28 L9 56 L-9 56 Z"/></g></defs></svg>
+<script src="js/crafts.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

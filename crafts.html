@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explore Indian crafts</title>
+<meta name="claude:search" content="A craft guide with a map of India pinned with 29 traditional crafts, coloured by how endangered they are. Visitors filter by status, region and kind or search, and read each craft's place, GI tag, artisan count, history and sources. Like a heritage atlas or museum guide.">
+<meta name="description" content="A map of 29 Indian crafts with their GI tags, history, and how many artisans still practise them, from Patan Patola to Chikankari.">
+<meta property="og:title" content="Explore Indian crafts">
+<meta property="og:description" content="A map of 29 Indian crafts with their GI tags, history, and how many artisans still practise them, from Patan Patola to Chikankari.">
+<meta property="og:image" content="https://pahun.in/img/pahun-intro.jpg">
+<meta property="og:url" content="https://pahun.in/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#b83a24">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="hd"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Pahun home"><img src="img/logo.png" srcset="img/logo.png 1x, img/logo@2x.png 2x" alt="pahun" width="101" height="54"></a>
+  <nav class="nav" aria-label="Main"><a href="artisans.html">For artisans</a><a href="patrons.html">For patrons</a><a href="crafts.html">Explore crafts</a><a href="melas.html">Melas and meets</a><a href="about.html">About</a></nav>
+  <a class="btn red" href="join.html">Join the waitlist</a>
+</div></header>
+<main>
+
+<section class="wrap" style="padding-block:clamp(28px,4vw,52px) 8px">
+  <p class="tag">LEARN</p>
+  <h1 style="margin-top:14px;max-width:16em">Explore India's crafts, and who still makes them</h1>
+  <p class="lede">The Pahun Learn guide: <span data-count="all">29</span> crafts with where they come from, their GI tag, how many artisans still practise them and a short history. Tap a pin or filter the list.</p>
+</section>
+<section class="wrap" style="padding-block:24px 72px">
+  <div class="learn">
+    <div class="mapcol">
+      <div class="mapbox" id="bigmap"></div>
+      <div class="legend" id="legend"></div>
+      <div class="bar" id="statusbar" aria-hidden="true"></div>
+      <p class="small" style="margin-top:14px">Artisan counts are published estimates from different years and methods, shown with their year where known. Status is Pahun's reading of the sources, not an official rating. GI years are financial years of registration.</p>
+    </div>
+    <div>
+      <input class="search" id="q" type="search" placeholder="Search a craft, place or state" aria-label="Search crafts">
+      <div class="filters" id="f-status" aria-label="Filter by status"></div>
+      <div class="filters" id="f-region" aria-label="Filter by region"></div>
+      <div class="filters" id="f-type" aria-label="Filter by kind"></div>
+      <p class="small" id="shown" style="margin:6px 0 12px"></p>
+      <div class="crafts" id="craftList"></div>
+    </div>
+  </div>
+</section>
+<section class="cta"><div class="wrap">
+  <div><h2>Be among the first on Pahun.</h2><p>Join the waitlist as a patron or as an artisan. It takes a minute.</p></div>
+  <div class="btns" style="margin:0"><a class="btn" href="join.html#patron">Join as a patron</a><a class="btn ghost" href="join.html#artisan">Join as an artisan</a></div>
+</div></section></main>
+<footer class="ft"><div class="wrap">
+  <div><img src="img/logo.png" srcset="img/logo.png 1x, img/logo@2x.png 2x" alt="pahun" width="120" height="65"><p class="mut">An app connecting India's artisans and patrons, with no middleman. Coming soon to Android and iPhone.</p></div>
+  <div><h4>PAHUN</h4><ul><li><a href="artisans.html">For artisans</a></li><li><a href="patrons.html">For patrons</a></li><li><a href="join.html">Join the waitlist</a></li></ul></div>
+  <div><h4>DISCOVER</h4><ul><li><a href="crafts.html">Explore crafts</a></li><li><a href="melas.html">Melas and meets</a></li><li><a href="about.html">About the name</a></li></ul></div>
+  <div><h4>CONTACT</h4><ul><li><a href="mailto:hello@pahun.in">hello@pahun.in</a></li><li><a href="https://pahun.in">pahun.in</a></li></ul></div>
+  <div class="base"><span>© 2026 Pahun</span><span>Connecting artisans &amp; patrons</span></div>
+</div></footer>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><g id="ts"><line x1="0" y1="0" x2="0" y2="14" stroke="var(--gold)" stroke-width="1.5"/><circle cx="0" cy="18" r="6"/><rect x="-3" y="23" width="6" height="5" rx="1" fill="var(--navy)"/><path d="M-4 28 L4 28 L9 56 L-9 56 Z"/></g></defs></svg>
+<script src="js/crafts.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
