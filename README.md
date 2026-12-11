@@ -10,7 +10,9 @@ A static site: plain HTML, CSS and JavaScript, no build step needed to host it.
 - `crafts.html` Learn guide: map and list of 29 crafts
 - `melas.html` craft fairs, city meets and classes
 - `about.html` the name and principles
-- `join.html` waitlist
+- `join.html` waitlist (artisans go to the partner approvals queue, patrons to the admin inbox)
+- `partners.html` delivery partners, agents, advertisers, shops and collectives apply
+- `privacy.html`, `terms.html`, `refunds.html`, `delete-account.html` legal pages (drafts: the owner must confirm them)
 
 Shared files: `css/site.css`, `js/site.js` (navigation, waitlist forms, map), `js/crafts.js` (craft data and India outline), `img/` (logo, icons, app screens, intro video), `site.webmanifest`, `favicon.ico`.
 
@@ -23,9 +25,9 @@ Edit the HTML files directly, or edit `tools/build.py` (which writes all seven p
 Brand colours: #B83A24 (terracotta), #F7F5F0 (background), #EFECE4 (panels). Fonts: Fraunces, Inter, Montserrat (Google Fonts).
 
 ## Before launch
-- Waitlist: set `WAITLIST_ENDPOINT` at the top of `js/site.js` to a form backend (Formspree, Google Apps Script, etc.). Each sign-up is POSTed as JSON with a `role` of patron, artisan or host. Until then, sign-ups stay only in the visitor's browser.
+- Forms: fill in `js/config.js` (Supabase address, publishable key, Cloudflare Turnstile site key). Sign-ups and applications then reach admin.pahun.in. Until then they stay only in the visitor's browser.
 - App screens in `img/app/` are crops of design pictures; replace with real screenshots.
 - Set up the `hello@pahun.in` mailbox used as the contact address.
 
 ## Hosting
-Deployed with Netlify from this repository (publish directory: the repository root, no build command). Every push to `main` goes live automatically.
+pahun.in is hosted on GoDaddy. Upload the repository's files (not `tools/`, `README.md` or `.git`) to `public_html`, including `.htaccess`, which sets the security headers, HTTPS and the `/app` routes. `_headers` and `_redirects` do the same if the site is ever moved to Netlify or Cloudflare Pages.

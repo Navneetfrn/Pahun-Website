@@ -226,3 +226,9 @@ p{margin:0}
 .again{border:0;background:none;color:var(--red);font-weight:600;cursor:pointer;min-height:44px;margin-top:10px}
 @media(max-width:520px){.row{grid-template-columns:1fr}}
 .fld .chips input{width:auto;min-height:0;padding:0;border:0}
+
+/* Partner form, legal pages (added with the partner and privacy pages) */
+.wl .human { min-height: 0; margin: 6px 0; }
+.legal h2 { margin: 32px 0 10px; font-size: 1.3rem; }
+.legal p, .legal li { line-height: 1.65; }
+.legal ul, .legal ol { padding-left: 22px; }

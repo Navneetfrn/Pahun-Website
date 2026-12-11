@@ -192,7 +192,16 @@ $$('.wl').forEach(wl => {
     d.role = r; d.page = here; d.signedUp = new Date().toString();
     btn.disabled = true;
     try {
-      if (WAITLIST_ENDPOINT) {
+      if (PahunForms.live()) {
+        // Artisans go to the partner approvals queue; patrons and hosts to the inbox.
+        if (r === 'artisan') {
+          await PahunForms.send('apply', { type: 'artisan', name: d.name, phone: (d.cc || '+91') + d.phone, email: d.email, city: d.place, state: d.state,
+            details: { craft: d.craft, language: d.language, village: d.place }, source: 'website', captcha: PahunForms.token(f) });
+        } else {
+          await PahunForms.send('collect', { kind: 'contact', topic: 'Waitlist', name: d.name, email: d.email, phone: d.phone,
+            message: `Waitlist (${r}): ${Object.entries(d).filter(([k]) => !['name', 'email', 'phone', 'signedUp', 'page', 'cf-turnstile-response'].includes(k)).map(([k, v]) => `${k}: ${v}`).join('; ')}`, captcha: PahunForms.token(f) });
+        }
+      } else if (WAITLIST_ENDPOINT) {
         const res = await fetch(WAITLIST_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d) });
         if (!res.ok) throw new Error();
       }
@@ -205,10 +214,88 @@ $$('.wl').forEach(wl => {
       view.hidden = true; done.hidden = false;
       f.reset();
     } catch (x) {
-      err.textContent = 'Sorry, that did not go through. Please try again in a moment.';
+      err.textContent = x && x.userMessage ? x.userMessage : 'Sorry, that did not go through. Please try again in a moment.';
+      PahunForms.reset(f);
     } finally { btn.disabled = false; }
   };
   [fP, fA, fH].forEach(f => f && f.addEventListener('submit', submit));
   wl.querySelector('.again').addEventListener('click', () => { done.hidden = true; view.hidden = false; });
 });
 }
+
+
+/* ---------- Forms that reach the Pahun team (Supabase Edge Functions) ---------- */
+// Settings in js/config.js. With a Turnstile site key, every form shows the "I'm not a robot" check.
+var PahunForms = (function () {
+  const cfg = window.PAHUN || {};
+  const live = () => !!(cfg.supabaseUrl && cfg.supabaseAnonKey);
+  let ts = null;
+  function loadTurnstile() {
+    if (!cfg.turnstileSiteKey || ts) return ts;
+    ts = new Promise((ok) => {
+      window.onPahunTurnstile = ok;
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onPahunTurnstile';
+      s.async = true; s.defer = true;
+      document.head.appendChild(s);
+    });
+    return ts;
+  }
+  function mountHuman(form) {
+    if (!cfg.turnstileSiteKey) return;
+    let box = form.querySelector('.human');
+    if (!box) { box = document.createElement('div'); box.className = 'human'; form.querySelector('.go').before(box); }
+    loadTurnstile().then(() => { if (!box.dataset.w) box.dataset.w = window.turnstile.render(box, { sitekey: cfg.turnstileSiteKey }); });
+  }
+  const token = (form) => { const i = form.querySelector('[name="cf-turnstile-response"]'); return i ? i.value : ''; };
+  const reset = (form) => { const box = form.querySelector('.human'); if (box && box.dataset.w && window.turnstile) window.turnstile.reset(box.dataset.w); };
+  async function send(fn, body) {
+    const res = await fetch(`${cfg.supabaseUrl}/functions/v1/${fn}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: cfg.supabaseAnonKey, Authorization: `Bearer ${cfg.supabaseAnonKey}` },
+      body: JSON.stringify(body),
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok) { const e = new Error('send failed'); e.userMessage = out.error; throw e; }
+    return out;
+  }
+  // Forms on the partner and delete-account pages.
+  function wire(sel, build, okText) {
+    document.querySelectorAll(sel).forEach((f) => {
+      const wl = f.closest('.wl'), err = f.querySelector('.err'), btn = f.querySelector('.go');
+      if (live()) mountHuman(f);
+      wl.querySelector('.again')?.addEventListener('click', () => { wl.querySelector('.done').hidden = true; wl.querySelector('.formview').hidden = false; });
+      f.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const d = Object.fromEntries(new FormData(f));
+        const m = build.check(d);
+        err.textContent = m || '';
+        if (m) return;
+        btn.disabled = true;
+        try {
+          if (!live()) throw Object.assign(new Error('preview'), { userMessage: 'Forms open when Pahun launches. Please email hello@pahun.in for now.' });
+          await send(build.fn, { ...build.body(d), captcha: token(f) });
+          wl.querySelector('.formview').hidden = true; wl.querySelector('.done').hidden = false; f.reset();
+        } catch (x) {
+          err.textContent = (x && x.userMessage) || 'Sorry, that did not go through. Please try again in a moment.';
+          reset(f);
+        } finally { btn.disabled = false; }
+      });
+    });
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    if (live()) document.querySelectorAll('form.fP, form.fA, form.fH').forEach(mountHuman);
+    const digits = (s) => String(s || '').replace(/\D/g, '');
+    wire('form.fX', {
+      fn: 'apply',
+      check: (d) => !d.name ? 'Add your name' : digits(d.phone).length < 10 ? 'Add a 10-digit phone number' : !d.city || !d.state ? 'Add your city and state' : !d.consent ? 'Tick the box so we can contact you' : '',
+      body: (d) => ({ type: d.type, name: d.name, org: d.org, phone: (d.cc || '+91') + digits(d.phone), email: d.email, city: d.city, state: d.state, about: d.about, source: 'website' }),
+    });
+    wire('form.fD', {
+      fn: 'collect',
+      check: (d) => !d.name ? 'Add your name' : !d.phone && !d.email ? 'Add the phone or email on your account' : '',
+      body: (d) => ({ kind: 'contact', topic: 'Privacy', name: d.name, phone: d.phone, email: d.email, message: 'Please delete my Pahun account and data.' }),
+    });
+  });
+  return { live, send, token, reset };
+})();
