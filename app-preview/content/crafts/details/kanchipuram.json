@@ -1,0 +1,39 @@
+{
+ "id": "kanchipuram",
+ "story": "Kanchipuram saris are woven from thick silk with real zari. The border and pallu are often woven separately and joined so firmly that they will not tear apart. Temple towers, checks and mango motifs are common. They are worn for weddings across south India.",
+ "steps": [
+  "Silk is dyed and starched",
+  "Body, border and pallu are set up",
+  "Zari motifs are woven in",
+  "Parts are interlocked on the loom"
+ ],
+ "materials": [
+  "Mulberry silk",
+  "Zari",
+  "Hand loom"
+ ],
+ "wiki": "Kanchipuram_silk_sari",
+ "sources": [
+  [
+   "GI Registry public search",
+   "https://search.ipindia.gov.in/GIRPublicSearch/"
+  ],
+  [
+   "PARI library: Compendium of handicrafts and handlooms under GI",
+   "https://ruralindiaonline.org/hi/library/resource/a-compendium-of-indian-handicrafts-handlooms-covered-under-geographical-indications-gi/"
+  ],
+  [
+   "Wikipedia: Kanchipuram silk sari",
+   "https://en.wikipedia.org/wiki/Kanchipuram_silk_sari"
+  ]
+ ],
+ "photos": [
+  {
+   "src": "img/kanchipuram.jpg",
+   "credit": "mckaysavage",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/56796376@N00/2458863408"
+  }
+ ]
+}
