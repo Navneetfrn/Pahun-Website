@@ -72,6 +72,23 @@
         box-shadow: 0 30px 70px rgba(38,34,30,.28), 0 0 0 1px rgba(38,34,30,.4) inset; }
       .pf-screen { width: 100%; height: 100%; border: 0; border-radius: 42px; background: #F7F5F0; display: block; }
       @media (max-width: 980px) { .pf-side { display: none; } }</style>
+    <script>(function(){
+  var R='dcd453af98a4', K='pahun-reloaded-at';
+  function check(){
+    if (!window.fetch) return;
+    fetch('/app/version.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(v){
+        if (!v || !v.release || v.release === R) return;
+        var last = 0; try { last = +sessionStorage.getItem(K) || 0; sessionStorage.setItem(K, String(Date.now())); } catch (e) {}
+        if (Date.now() - last > 60000) location.reload();
+      })
+      .catch(function(){});
+  }
+  if (window.top !== window) return; // the desktop phone frame's inner app follows the outer page
+  check();
+  document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') check(); });
+})();</script>
   </head>
 
   <body>
@@ -83,7 +100,7 @@
   <script>
 (function () {
   if (window.__PAHUN_NOT_FOUND__) return;
-  var srcs = ["/app/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js","/app/_expo/static/js/web/__common-5cc3f87b199a892f36040c98c1154ed3.js","/app/_expo/static/js/web/entry-0ae3372ad41090c9ee2182167c2e03bd.js"];
+  var srcs = ["/app/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js","/app/_expo/static/js/web/__common-0ad108e82e3ee7c32bf0abe74a2679b1.js","/app/_expo/static/js/web/entry-2470712c188c044123f35cf5fe4ec2db.js"];
   var framed = window.self !== window.top;
   var wide = window.matchMedia('(min-width: 700px) and (min-height: 560px) and (hover: hover)').matches;
   var off = /[?&]frame=0\b/.test(location.search);
