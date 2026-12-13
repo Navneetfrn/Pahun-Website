@@ -376,3 +376,8 @@ var PahunForms = (function () {
   });
   return { live, send, token, reset };
 })();
+
+/* Reduced motion: the looping intro film stays on its first frame. */
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+}
