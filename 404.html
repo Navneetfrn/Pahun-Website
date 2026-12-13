@@ -77,7 +77,10 @@ if (!/^\/app(\/|$)/.test(location.pathname)) {
   window.__PAHUN_NOT_FOUND__ = true;
   // Share links: pahun.in/<artisan> opens that artisan in the app.
   var slug = location.pathname.match(/^\/([a-z0-9-]{2,60})\/?$/);
-  if (slug) location.replace('/app/' + slug[1] + location.search);
+  // Personal share links: pahun.in/s/<code> are counted for the sharer, then open the artisan.
+  var short = location.pathname.match(/^\/s\/([A-Za-z0-9]{8})\/?$/);
+  if (short) location.replace('/app/s/' + short[1]);
+  else if (slug) location.replace('/app/' + slug[1] + location.search);
   else document.addEventListener('DOMContentLoaded', function () {
     document.title = 'Page not found · Pahun';
     document.body.innerHTML = '<div style="font:16px/1.5 system-ui,sans-serif;text-align:center;padding:80px 24px;color:#26221E;background:#F7F5F0;height:100%;box-sizing:border-box">' +
@@ -86,7 +89,7 @@ if (!/^\/app(\/|$)/.test(location.pathname)) {
   });
 }</script>
   <script>(function(){
-  var R='e0ad12db3e15', K='pahun-reloaded-at';
+  var R='59bd177d0e57', K='pahun-reloaded-at';
   function check(){
     if (!window.fetch) return;
     fetch('/app/version.json?t=' + Date.now(), { cache: 'no-store' })
@@ -113,7 +116,7 @@ if (!/^\/app(\/|$)/.test(location.pathname)) {
   <script>
 (function () {
   if (window.__PAHUN_NOT_FOUND__) return;
-  var srcs = ["/app/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js","/app/_expo/static/js/web/__common-36837e9cce1d5c9b4fe5308ab168d2d2.js","/app/_expo/static/js/web/entry-bd65e704ccaf801e419ec75900feeb58.js"];
+  var srcs = ["/app/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js","/app/_expo/static/js/web/__common-277e59356cb8bef83adac03230ad7302.js","/app/_expo/static/js/web/entry-449a8b172fb7764567fed9b00462ee2d.js"];
   var framed = window.self !== window.top;
   var wide = window.matchMedia('(min-width: 700px) and (min-height: 560px) and (hover: hover)').matches;
   var off = /[?&]frame=0\b/.test(location.search);
