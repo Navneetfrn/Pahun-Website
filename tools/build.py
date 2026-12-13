@@ -51,31 +51,47 @@ CTA = '''<section class="cta"><div class="wrap">
   <div class="btns" style="margin:0"><a class="btn" href="join.html#patron">Join as a patron</a><a class="btn ghost" href="join.html#artisan">Join as an artisan</a></div>
 </div></section>'''
 
+GETAPP = '''<div class="getapp">
+      <a class="store web" href="/app/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span><small>Use it now</small><b>Open in browser</b></span></a>
+      <span class="store" role="img" aria-label="App Store, coming soon"><svg viewBox="0 0 384 512" aria-hidden="true"><path fill="#F7F5F0" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Coming soon to the</small><b>App Store</b></span></span>
+      <span class="store" role="img" aria-label="Google Play, coming soon"><svg viewBox="0 0 28 30" aria-hidden="true"><path fill="#00D7FE" d="M1.2.6C.9.9.7 1.5.7 2.2v25.6c0 .7.2 1.3.5 1.6l.1.1L15.6 15.2v-.4L1.3.5z"/><path fill="#FFCE00" d="M20.4 20l-4.8-4.8v-.4l4.8-4.8.1.1 5.7 3.2c1.6.9 1.6 2.4 0 3.4l-5.7 3.2z"/><path fill="#FF3A44" d="M20.5 19.9L15.6 15 1.2 29.4c.5.6 1.4.6 2.4.1l16.9-9.6"/><path fill="#00F076" d="M20.5 10.1L3.6.5C2.6-.1 1.7 0 1.2.6L15.6 15z"/></svg><span><small>Coming soon to</small><b>Google Play</b></span></span>
+    </div>'''
+
 FOOT = '''</main>
 <footer class="ft"><div class="wrap">
   <div><img src="img/logo.png" srcset="img/logo.png 1x, img/logo@2x.png 2x" alt="pahun" width="120" height="65"><p class="mut">An app connecting India's artisans and patrons, with no middleman. Coming soon to Android and iPhone.</p></div>
-  <div><h4>PAHUN</h4><ul><li><a href="artisans.html">For artisans</a></li><li><a href="patrons.html">For patrons</a></li><li><a href="join.html">Join the waitlist</a></li><li><a href="partners.html">Partner with us</a></li><li><a href="/app/">Try the app</a></li></ul></div>
+  <div><h4>PAHUN</h4><ul><li><a href="artisans.html">For artisans</a></li><li><a href="patrons.html">For patrons</a></li><li><a href="join.html">Join the waitlist</a></li><li><a href="partners.html">Partner with us</a></li><li><a href="/app/">Try the app</a></li><li><a href="https://admin.pahun.in/" rel="nofollow">Admin</a></li></ul></div>
   <div><h4>DISCOVER</h4><ul><li><a href="crafts.html">Explore crafts</a></li><li><a href="melas.html">Melas and meets</a></li><li><a href="about.html">About the name</a></li></ul></div>
   <div><h4>CONTACT</h4><ul><li><a href="mailto:hello@pahun.in">hello@pahun.in</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refunds.html">Refunds</a></li><li><a href="delete-account.html">Delete your account</a></li></ul></div>
+  <div class="approw">
+    <div><h4>GET THE APP</h4><p>Pahun is coming to iPhone and Android. You can use it today in your browser, and install it on your computer or phone from there.</p>
+    <details class="webinfo"><summary>How to install the web app</summary><ol>
+      <li>On a computer, open <a href="/app/">pahun.in/app</a> in Chrome or Edge and click the install icon at the right of the address bar.</li>
+      <li>On Android, open it in Chrome, tap the ⋮ menu, then Add to home screen.</li>
+      <li>On iPhone, open it in Safari, tap Share, then Add to Home Screen.</li>
+    </ol></details></div>
+    ''' + GETAPP + '''
+  </div>
   <div class="base"><span>© 2026 Pahun</span><span>Connecting artisans &amp; patrons</span></div>
 </div></footer>
 ''' + TASSEL + '''
 <script src="js/config.js"></script>
 <script src="js/crafts.js"></script>
+<script src="js/craftmap.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>
 '''
 
 def shot(name, alt):
-    return f'<div class="shot"><img src="img/app/{name}.jpg" alt="{alt}" loading="lazy" width="520" height="1119"></div>'
+    return f'<div class="shot"><img src="img/app/{name}.jpg" alt="{alt}" loading="lazy" width="520" height="1126"></div>'
 
 def reel(rid, items):
     figs = ''.join(f'<figure>{shot(n, a)}<figcaption><b>{t}</b><span>{s}</span></figcaption></figure>' for n, a, t, s in items)
-    return f'<div class="reel" id="{rid}">{figs}</div>'
+    return f'<div class="loop" id="{rid}" aria-roledescription="carousel" aria-label="Screens from the Pahun app"><div class="track">{figs}</div></div>'
 
 def reelnav(rid):
-    return f'<div class="reelnav" data-reel="{rid}"><button type="button" class="prev" aria-label="Previous screen">←</button><button type="button" class="next" aria-label="Next screen">→</button></div>'
+    return f'<div class="reelnav" data-loop="{rid}"><button type="button" class="prev" aria-label="Previous screen">←</button><button type="button" class="next" aria-label="Next screen">→</button></div>'
 
 ICON = {
  'person': '<svg viewBox="0 0 44 44" fill="none" stroke="var(--red)" stroke-width="2"><circle cx="22" cy="15" r="7"/><path d="M8 38c2-8 8-12 14-12s12 4 14 12"/></svg>',
@@ -141,9 +157,9 @@ def waitlist(role='patron', tabs=True, title='Join the waitlist', sub='Be among 
   <div class="row"><label class="fld">Your name<input name="name" id="h-name" autocomplete="name" required></label>
   <label class="fld">City<input name="city" id="h-city" autocomplete="address-level2" required></label></div>
   <label class="fld">Email<input name="email" id="h-email" type="email" autocomplete="email" required></label>
-  <label class="fld">What would you like to host?<select name="kind" id="h-kind"><option>A patron meet with an artisan</option><option>A class or workshop</option><option>A corporate or school workshop</option><option>A pop-up stall</option></select></label>
+  <label class="fld">What would you like to host?<select name="kind" id="h-kind"><option>A city meet with other patrons</option><option>A class with an artisan</option><option>A corporate or school workshop</option><option>A pop-up stall</option></select></label>
   <label class="fld">Craft you have in mind <small>Optional</small><input name="craft" id="h-craft"></label>
-  <label class="ok"><input type="checkbox" name="consent" required> Email me when artisans plan visits to my city.</label>
+  <label class="ok"><input type="checkbox" name="consent" required> Email me about meets and classes in my city.</label>
   <button class="go" type="submit">Send my request</button>
   <p class="err" role="alert"></p>
 </form>''' if role == 'host' else ''
@@ -170,7 +186,7 @@ home = f'''
     <div class="facts">
       <div><b>No middleman</b><span>Patrons buy from the maker</span></div>
       <div><b>Paid in ₹</b><span>Payment held until delivery</span></div>
-      <div><b><span data-count="all">29</span> crafts</b><span>In the Learn guide so far</span></div>
+      <div><b><span data-count="gi">419</span> crafts</b><span>From every corner of India</span></div>
     </div>
   </div>
   <div class="film"><video src="img/pahun-intro.mp4" poster="img/pahun-intro.jpg" autoplay muted loop playsinline aria-label="The pahun wordmark drawn with a tasselled thread"></video></div>
@@ -178,14 +194,18 @@ home = f'''
 
 <section class="band white">
   <div class="wrap">
-    <div class="head"><div><h2>Every maker gets a page. Every piece carries its story.</h2><p class="lede">A first look at the Pahun app. Screens are early designs and will change before launch.</p></div>{reelnav('homereel')}</div>
+    <div class="head"><div><h2>Every maker gets a page. Every piece carries its story.</h2><p class="lede">The Pahun app as it is today. Try it in your browser at <a href="/app/">pahun.in/app</a>.</p></div>{reelnav('homereel')}</div>
     {reel('homereel', [
       ('profile', 'Artisan profile screen', 'Meet the maker', 'Story, village, GI tag and a short video of the craft.'),
-      ('product', 'Product screen with price in rupees and dollars', 'The story of each piece', 'Why it was made, what the symbols mean, how long it took.'),
-      ('share', 'Share screen with a story card', 'Share their story', 'Send a maker\'s story to friends on WhatsApp, Instagram or Facebook.'),
-      ('explore', 'Explore crafts across India', 'Explore crafts', 'Browse by art form, region and GI tag.'),
-      ('melas', 'Melas and festivals screen', 'Melas and meets', 'Find your artisans at fairs and city meets.'),
-      ('upload', 'Upload handicraft screen', 'Add work in minutes', 'Photos cleaned up automatically, story and price in one form.'),
+      ('product', 'A piece with its story and price', 'The story of each piece', 'Why it was made, what the symbols mean, how long it took.'),
+      ('map', 'Craft map of India', 'A craft map of India', 'Tap a state to see its crafts and the artisans who make them.'),
+      ('learn', 'Learn screen with craft videos', 'Learn', 'Free craft videos, famous masters and artisans who teach.'),
+      ('classes', 'Offline classes in your city', 'Classes in your city', 'Artisans teach in person. Book a seat before they fill up.'),
+      ('meets', 'City meets organised by patrons', 'City meets', 'Patrons organise meets in their city and invite an artisan.'),
+      ('melas', 'Melas screen', 'Melas, every year', 'Craft fairs that come back each year, with a reminder for yours.'),
+      ('share', 'Share a maker\'s story', 'Share their story', 'Send a maker\'s story to friends on WhatsApp, Instagram or Facebook.'),
+      ('upload', 'Add a new piece', 'Add work in minutes', 'Photos cleaned up automatically, story and price in one form.'),
+      ('hub', 'Artisan home screen', 'Your artisan home', 'Followers, requests from patrons and updates you send them.'),
     ])}
   </div>
 </section>
@@ -212,24 +232,24 @@ home = f'''
   {FLOW}
 </div></section>
 
-<section class="band"><div class="wrap split">
-  <div class="mapbox" id="minimap" style="max-width:480px;width:100%;margin-inline:auto"></div>
+<section class="band"><div class="wrap split" style="align-items:start">
+  <div><div class="mapbox" id="minimap" style="max-width:520px;width:100%;margin-inline:auto"></div><div class="kinds"></div></div>
   <div>
-    <h2>Some of India's crafts are down to a few families.</h2>
-    <p class="lede">The Pahun Learn guide maps <span data-count="all">29</span> crafts with their GI tags, history and how many artisans still practise them. <span data-count="Critically endangered">4</span> are critically endangered and <span data-count="Endangered">5</span> more are endangered.</p>
-    <div class="bar" id="statusbar" aria-hidden="true"></div>
-    <div class="legend" id="legend"></div>
+    <h2>India's crafts, state by state.</h2>
+    <p class="lede">The Pahun guide covers <span data-count="gi">419</span> crafts from <span data-count="states">30</span> states and union territories, from Madhubani painting to Kanchipuram silk. Colours show the kind of craft each state is best known for. <span data-count="Critically endangered">4</span> crafts are already down to a few families.</p>
+    <div id="minibox" style="margin-top:22px"></div>
     <div class="btns"><a class="btn red" href="crafts.html">Explore the crafts</a></div>
   </div>
 </div></section>
 
 <section class="band white"><div class="wrap split">
   <div>
-    <h2>Find your artisans at melas, in your city and online.</h2>
-    <p class="lede">Artisans announce the fairs they will be at, with their stall number. Patrons get a reminder, book a class, or invite a maker to their city.</p>
-    <div class="btns"><a class="btn line" href="melas.html">See melas and meets</a></div>
+    <h2>Meet the makers at melas, classes and city meets.</h2>
+    <p class="lede">Craft fairs come back every year, and Pahun reminds you when your artisans will be there. Artisans teach offline classes in your city, and patrons organise city meets where everyone can meet a maker.</p>
+    <ul class="ticks"><li>Melas that repeat every year, with their next dates</li><li>Classes in person, with limited seats. Many are free</li><li>City meets organised by patrons, for patrons</li></ul>
+    <div class="btns"><a class="btn line" href="melas.html">See melas, classes and meets</a></div>
   </div>
-  <div class="phones">{shot('melas', 'Melas and festivals screen')}{shot('meets', 'City meets screen')}</div>
+  <div class="phones">{shot('classes', 'Offline classes screen')}{shot('meets', 'City meets screen')}</div>
 </div></section>
 
 <section class="band"><div class="wrap name">
@@ -240,7 +260,7 @@ home = f'''
 '''
 page('index.html', 'Pahun: connecting artisans and patrons',
      "Pahun connects India's artisans and patrons, with no middleman. Artisans tell their story and sell worldwide; patrons follow, share, buy, gift and pre-order.",
-     "The home page of a marketing website for an app that connects Indian artisans directly with patrons. It shows an animated terracotta wordmark, app screens, how held payments work, a map of Indian crafts and links to waitlists. Like a startup landing page for a handmade crafts marketplace.",
+     "The home page of a marketing website for an app that connects Indian artisans directly with patrons. It shows an animated terracotta wordmark, an endlessly turning carousel of app screens, how held payments work, a colour-coded craft map of India and links to waitlists. Like a startup landing page for a handmade crafts marketplace.",
      home)
 
 # ---------------- ARTISANS ----------------
@@ -263,7 +283,7 @@ art = f'''
     ('award', 'Showcase and awards', 'Your best work, and your awards shown with their certificates.'),
     ('leaf', 'The craft, explained', 'Its type, styles, materials, origin, history and GI tag, with sources, so patrons understand what they are buying.'),
     ('photo', 'Photos that look right', 'Add work from your phone. Pahun removes the background and corrects the colour for you.'),
-    ('tent', 'Fairs and classes', 'Tell patrons which mela you will be at and your stall number, and run classes in person or online.'),
+    ('tent', 'Melas and classes', 'Tell patrons which mela you will be at and your stall. Ask for a class in a city: Pahun finds the place and fills the seats, and you only come and teach.'),
   ])}
 </div></section>
 
@@ -332,17 +352,17 @@ pat = f'''
     <p class="lede">On Pahun you follow artisans, not brands. Every piece comes with the story of why it was made and what its symbols mean, and your money goes to the person who made it.</p>
     <div class="btns"><a class="btn red" href="#join">Join as a patron</a><a class="btn line" href="crafts.html">Explore crafts</a></div>
   </div>
-  <div class="phones" style="max-width:520px;justify-self:center">{shot('product', 'Product screen')}{shot('hub', 'Patron hub screen')}</div>
+  <div class="phones" style="max-width:520px;justify-self:center">{shot('product', 'Product screen')}{shot('meets', 'City meets screen')}</div>
 </section>
 
 <section class="band white"><div class="wrap">
   <h2 style="margin-bottom:30px">What you can do on Pahun</h2>
   {feats([
     ('person', 'Follow artisans', 'A feed of new work from the makers you follow, with story rings for what they are making today.'),
-    ('book', 'Read the story of each piece', 'Why it was made, in the artisan\'s words, what the symbols mean, and a day-by-day making timeline.'),
+    ('book', 'Learn the craft', 'The story of each piece in the artisan\'s words, free craft videos, and the famous masters of each craft.'),
     ('gift', 'Buy, gift or pre-order', 'Send a gift with your message and a story card, or commission a piece made for you.'),
     ('share', 'Share their story', 'Send a maker\'s page to friends on WhatsApp or Facebook, or copy the link.'),
-    ('bell', 'Classes and fair reminders', 'Book a class with an artisan, and get a reminder when they are at a mela near you.'),
+    ('bell', 'Classes, meets and melas', 'Book a seat at an artisan\'s class in your city, organise a city meet with other patrons, and get a reminder when a mela comes round.'),
     ('truck', 'Track every order', 'Follow your order from the workshop to your door, wherever you live.'),
   ])}
 </div></section>
@@ -387,34 +407,38 @@ page('patrons.html', 'Pahun for patrons',
      pat)
 
 # ---------------- CRAFTS ----------------
-cr = '''
+cr = f'''
 <section class="wrap" style="padding-block:clamp(28px,4vw,52px) 8px">
   <p class="tag">LEARN</p>
-  <h1 style="margin-top:14px;max-width:16em">Explore India's crafts, and who still makes them</h1>
-  <p class="lede">The Pahun Learn guide: <span data-count="all">29</span> crafts with where they come from, their GI tag, how many artisans still practise them and a short history. Tap a pin or filter the list.</p>
+  <h1 style="margin-top:14px;max-width:16em">Explore India's crafts, state by state</h1>
+  <p class="lede">The Pahun guide covers <span data-count="gi">419</span> GI-registered crafts. Each state is coloured by the kind of craft it is best known for, and the number shows how many crafts it has. Choose a state to see a few of them.</p>
 </section>
-<section class="wrap" style="padding-block:24px 72px">
+<section class="wrap" style="padding-block:24px 56px">
   <div class="learn">
-    <div class="mapcol">
-      <div class="mapbox" id="bigmap"></div>
-      <div class="legend" id="legend"></div>
-      <div class="bar" id="statusbar" aria-hidden="true"></div>
-      <p class="small" style="margin-top:14px">Artisan counts are published estimates from different years and methods, shown with their year where known. Status is Pahun's reading of the sources, not an official rating. GI years are financial years of registration.</p>
-    </div>
-    <div>
-      <input class="search" id="q" type="search" placeholder="Search a craft, place or state" aria-label="Search crafts">
-      <div class="filters" id="f-status" aria-label="Filter by status"></div>
-      <div class="filters" id="f-region" aria-label="Filter by region"></div>
-      <div class="filters" id="f-type" aria-label="Filter by kind"></div>
-      <p class="small" id="shown" style="margin:6px 0 12px"></p>
-      <div class="crafts" id="craftList"></div>
+    <div><div class="mapbox" id="bigmap"></div><div class="kinds"></div>
+      <p class="small" style="margin-top:14px">State boundaries: DataMeet India (CC BY 4.0). Crafts are from the GI Registry of India.</p></div>
+    <div class="mapside">
+      <div><input class="search" id="q" type="search" placeholder="Search a craft or state" aria-label="Search crafts"><ul class="qres" id="qres" aria-live="polite"></ul></div>
+      <div id="bigbox"></div>
     </div>
   </div>
 </section>
+<section class="band white"><div class="wrap">
+  <div class="head"><div><h2>Crafts down to a few families</h2><p class="lede"><span data-count="Critically endangered">4</span> crafts are critically endangered and <span data-count="Endangered">5</span> more are endangered. Tap one to read its story. Counts are published estimates; status is Pahun's reading of the sources.</p></div></div>
+  <div class="risk" id="risk"></div>
+</div></section>
+<section class="band"><div class="wrap split">
+  <div class="phones" style="max-width:520px">{shot('learn', 'Learn screen with craft videos')}{shot('map', 'Craft map in the app')}</div>
+  <div>
+    <h2>More in Learn, inside the app</h2>
+    <p class="lede">Every craft has its own page with its history, how it is made and its GI tag. Learn adds free craft videos, the famous masters of each craft, and artisans who teach classes near you.</p>
+    <div class="btns"><a class="btn red" href="/app/">Open the app</a></div>
+  </div>
+</div></section>
 ''' + CTA
 page('crafts.html', 'Explore Indian crafts',
-     "A map of 29 Indian crafts with their GI tags, history, and how many artisans still practise them, from Patan Patola to Chikankari.",
-     'A craft guide with a map of India pinned with 29 traditional crafts, coloured by how endangered they are. Visitors filter by status, region and kind or search, and read each craft\'s place, GI tag, artisan count, history and sources. Like a heritage atlas or museum guide.',
+     "A map of India's GI-registered crafts, state by state, from Madhubani painting to Kanchipuram silk, and the crafts down to a few families.",
+     'A craft guide with a map of India where each state is coloured by its main kind of craft and shows how many crafts it has. Choosing a state opens one box with three or four of its crafts and photos. Below are the endangered crafts. Like a heritage atlas or museum guide.',
      cr)
 
 # ---------------- MELAS ----------------
@@ -426,54 +450,68 @@ EV = [
   ('14 to 27 November', 'Every year', 'India International Trade Fair', 'Bharat Mandapam, New Delhi', 'State pavilions bring handloom and handicraft makers from across India.'),
   ('1 to 10 December', 'Every year', 'Hornbill Festival', 'Kisama, Kohima, Nagaland', 'Naga crafts, weaving and woodwork alongside music and food.'),
   ('Late December', 'Every year', 'Shilpgram Utsav', 'Udaipur, Rajasthan', 'A crafts village fair in the Aravalli foothills with folk artists from western India.'),
+  ('November to February', 'Every winter', 'Rann Utsav', 'Dhordo, Kutch, Gujarat', 'Kutch embroidery, Ajrakh and Rogan in the tent city on the white desert.'),
+  ('Late February', 'Every year', 'Taj Mahotsav', 'Agra, Uttar Pradesh', 'Ten days of crafts, food and music at Shilpgram near the Taj Mahal.'),
 ]
 evs = ''.join(f'<div class="ev"><p class="when">{w}<small>{r}</small></p><div><h3>{n}</h3><p>{p}. {d}</p></div><a class="btn line" href="join.html#patron">Remind me</a></div>' for w, r, n, p, d in EV)
 mel = f'''
 <section class="wrap hero">
   <div>
-    <p class="tag">MELAS AND MEETS</p>
-    <h1 style="margin-top:14px">Meet the makers at melas, in your city and online.</h1>
-    <p class="lede">Craft has always been sold face to face. On Pahun, artisans announce the fairs they will be at, patrons get a reminder, and anyone can book a class or invite an artisan to their city.</p>
-    <div class="btns"><a class="btn red" href="#host">Invite an artisan to your city</a><a class="btn line" href="#fairs">See the fair calendar</a></div>
+    <p class="tag">MELAS, CLASSES AND CITY MEETS</p>
+    <h1 style="margin-top:14px">Meet the makers at melas, in classes and in your city.</h1>
+    <p class="lede">Craft has always been sold face to face. On Pahun, melas come back every year with a reminder for the ones you care about, artisans teach classes in your city, and patrons organise city meets where everyone can meet a maker.</p>
+    <div class="btns"><a class="btn red" href="#meets">Organise a city meet</a><a class="btn line" href="#fairs">See the mela calendar</a></div>
   </div>
-  <div class="phones" style="max-width:520px;justify-self:center">{shot('melas', 'Melas and festivals screen')}{shot('meets', 'City meets screen')}</div>
+  <div class="phones" style="max-width:520px;justify-self:center">{shot('melas', 'Melas screen')}{shot('classes', 'Offline classes screen')}</div>
 </section>
 
-<section class="band white" id="fairs"><div class="wrap">
-  <div class="head"><div><h2>India's craft fair calendar</h2><p class="lede">The big fairs where Pahun artisans will tell you their stall number. Dates are the usual season; each year's dates are confirmed by the organisers.</p></div></div>
-  <div class="events">{evs}</div>
-</div></section>
-
-<section class="band"><div class="wrap">
+<section class="band white"><div class="wrap">
   <h2 style="margin-bottom:30px">Three ways to meet an artisan</h2>
   {feats([
-    ('tent', 'At a mela', 'Artisans post the fair, the dates and their stall. Follow them and Pahun reminds you when they are near.'),
-    ('person', 'In your city', 'City meets bring visiting artisans to a home, a gallery or an office for a demonstration and a quiet chance to buy.'),
-    ('play', 'In a class', 'Learn the basics of a craft from the people who practise it, in person or online, and support them while you learn.'),
+    ('tent', 'At a mela, every year', 'Most craft fairs come back every year. Artisans post the mela and their stall, and Pahun reminds you when it comes round.'),
+    ('book', 'In a class near you', 'Artisans teach in person in your city. Seats are limited and many classes are free. Book early.'),
+    ('person', 'At a city meet', 'Patrons organise meets in their own city. Everyone nearby is told and can join, and the group can invite an artisan.'),
   ])}
 </div></section>
 
-<section class="band white"><div class="wrap split">
-  <div class="phones" style="max-width:520px">{shot('learn', 'Learn masterclasses screen')}{shot('explore', 'Explore crafts screen')}</div>
+<section class="band" id="classes"><div class="wrap split">
+  <div class="phones" style="max-width:520px">{shot('class', 'Booking a seat at a class')}{shot('learn', 'Learn screen')}</div>
   <div>
-    <h2>Classes taught by the makers</h2>
-    <p class="lede">Artisans create classes on Pahun with a date, a place or a video link, and a price. Patrons book a seat and pay the same safe way, and the class fee goes to the artisan who teaches it.</p>
-    <div class="btns"><a class="btn line" href="artisans.html">Teach on Pahun</a></div>
+    <p class="tag">OFFLINE CLASSES</p>
+    <h2 style="margin-top:10px">Learn the craft from the person who makes it</h2>
+    <ol class="steps">
+      <li><b>An artisan asks for a class</b><p>They choose the city and how many seats.</p></li>
+      <li><b>Pahun finds the place</b><p>We book a good venue and tell patrons nearby.</p></li>
+      <li><b>You book a seat</b><p>Seats are limited and booking closes two days before the class, so decide early.</p></li>
+      <li><b>Come and learn</b><p>Take home what you make. Afterwards you can choose to become the artisan's patron.</p></li>
+    </ol>
+    <div class="btns"><a class="btn red" href="/app/melas">See classes in the app</a><a class="btn line" href="artisans.html">Teach a class</a></div>
   </div>
 </div></section>
 
-<section class="band" id="host"><div class="wrap split" style="align-items:start">
+<section class="band white" id="meets"><div class="wrap split" style="align-items:start">
   <div>
-    <h2>Invite an artisan to your city</h2>
-    <p class="lede">Host a patron meet at home, a workshop at your office or school, or a pop-up stall. Tell us your city and we will write when artisans plan a visit.</p>
+    <p class="tag">CITY MEETS</p>
+    <h2 style="margin-top:10px">Organised by patrons, for patrons</h2>
+    <ol class="steps">
+      <li><b>Anyone can organise one</b><p>Pick a place and a date in your city, at home, in a gallery or at the office.</p></li>
+      <li><b>Patrons nearby are told</b><p>Every patron in the city hears about it and can say they are coming.</p></li>
+      <li><b>Invite an artisan together</b><p>The group can share the cost of an artisan's travel and stay through a paid pass.</p></li>
+      <li><b>Meet the maker</b><p>See a demonstration, hear the story and buy straight from the hands that made it.</p></li>
+    </ol>
   </div>
-  {waitlist('host', tabs=False, title='Host a meet or workshop', sub='No commitment. We will email you with options.')}
+  {waitlist('host', tabs=False, title='Organise a city meet or class', sub='Tell us your city. We will help you set it up when Pahun opens.')}
+</div></section>
+
+<section class="band" id="fairs"><div class="wrap">
+  <div class="head"><div><h2>Melas that come back every year</h2><p class="lede">The big craft fairs where Pahun artisans will tell you their stall. These are their usual seasons; the app shows next year's dates once the organisers confirm them.</p></div></div>
+  <div class="events">{evs}</div>
 </div></section>
 {CTA}
 '''
 page('melas.html', 'Pahun melas and meets',
-     "Meet India's artisans at craft melas, city meets and classes. See the fair calendar and invite an artisan to your city.",
-     'A page about meeting artisans in person: a calendar of Indian craft fairs such as Surajkund and Hornbill, city meets, classes taught by makers, and a form to invite an artisan to your city. Like an events page for a crafts community.',
+     "Meet India's artisans at melas that come back every year, at classes in your city, and at city meets organised by patrons.",
+     'A page about meeting artisans in person: offline classes taught by artisans, city meets organised by patrons with a form to organise one, and a calendar of yearly craft fairs such as Surajkund and Hornbill. Like an events page for a crafts community.',
      mel)
 
 # ---------------- ABOUT ----------------
