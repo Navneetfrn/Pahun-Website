@@ -7,14 +7,14 @@ A static site: plain HTML, CSS and JavaScript, no build step needed to host it.
 - `index.html` home
 - `artisans.html` for artisans
 - `patrons.html` for patrons
-- `crafts.html` Learn guide: map and list of 29 crafts
-- `melas.html` craft fairs, city meets and classes
+- `crafts.html` Learn guide: craft map of India (state colours, a number per state, one box of 3 to 4 crafts) and the endangered crafts
+- `melas.html` offline classes, city meets organised by patrons, and yearly melas
 - `about.html` the name and principles
 - `join.html` waitlist (artisans go to the partner approvals queue, patrons to the admin inbox)
 - `partners.html` delivery partners, agents, advertisers, shops and collectives apply
 - `privacy.html`, `terms.html`, `refunds.html`, `delete-account.html` legal pages (drafts: the owner must confirm them)
 
-Shared files: `css/site.css`, `js/site.js` (navigation, waitlist forms, map), `js/crafts.js` (craft data and India outline), `img/` (logo, icons, app screens, intro video), `site.webmanifest`, `favicon.ico`.
+Shared files: `css/site.css`, `js/site.js` (navigation, endless screen carousel, waitlist forms, map), `js/crafts.js` (endangered craft notes), `js/craftmap.js` and `img/crafts/` (state shapes and crafts from the app's catalogue: rebuild with `python3 tools/make_craftmap.py ../Pahun-App`), `img/` (logo, icons, app screens, intro video), `site.webmanifest`, `favicon.ico`.
 
 ## The app at /app
 `app/` is the Pahun app built for the browser (from the Pahun-App repository, `npm run build:web -- ../pahun-website`, which also writes `404.html` and `.nojekyll` here). Don't edit them by hand; rebuild. On a computer the app shows in a phone frame; on a phone it runs full screen. On GitHub Pages, `404.html` opens the app for deep links like `/app/discover` and sends share links like `/ananya` to `/app/ananya`; `.nojekyll` stops GitHub from dropping the app's `_expo/` folder.
@@ -26,7 +26,6 @@ Brand colours: #B83A24 (terracotta), #F7F5F0 (background), #EFECE4 (panels). Fon
 
 ## Before launch
 - Forms: fill in `js/config.js` (Supabase address, publishable key, Cloudflare Turnstile site key). Sign-ups and applications then reach admin.pahun.in. Until then they stay only in the visitor's browser.
-- App screens in `img/app/` are crops of design pictures; replace with real screenshots.
 - Set up the `hello@pahun.in` mailbox used as the contact address.
 
 ## Hosting
