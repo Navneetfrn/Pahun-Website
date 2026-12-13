@@ -12,6 +12,7 @@ A static site: plain HTML, CSS and JavaScript, no build step needed to host it.
 - `about.html` the name and principles
 - `join.html` waitlist (artisans go to the partner approvals queue, patrons to the admin inbox)
 - `partners.html` delivery partners, agents, advertisers, shops and collectives apply
+- `safety.html` scam warning: Pahun never asks for your OTP, PIN or bank details (linked from the home page strip and the footer)
 - `privacy.html`, `terms.html`, `refunds.html`, `delete-account.html` legal pages (drafts: the owner must confirm them)
 
 Shared files: `css/site.css`, `js/site.js` (navigation, endless screen carousel, waitlist forms, map), `js/crafts.js` (endangered craft notes), `js/craftmap.js` and `img/crafts/` (state shapes and crafts from the app's catalogue: rebuild with `python3 tools/make_craftmap.py ../Pahun-App`), `img/` (logo, icons, app screens, intro video), `site.webmanifest`, `favicon.ico`.
@@ -20,6 +21,8 @@ Shared files: `css/site.css`, `js/site.js` (navigation, endless screen carousel,
 `app/` is the Pahun app built for the browser (from the Pahun-App repository, `npm run build:web -- ../pahun-website`, which also writes `404.html` and `.nojekyll` here). Don't edit them by hand; rebuild. On a computer the app shows in a phone frame; on a phone it runs full screen. On GitHub Pages, `404.html` opens the app for deep links like `/app/discover` and sends share links like `/ananya` to `/app/ananya`; `.nojekyll` stops GitHub from dropping the app's `_expo/` folder.
 
 ## Editing
+`tools/build.py` also writes `sitemap.xml` and `robots.txt`, and gives every page its canonical, hreflang and og:url tags. The home page carries the Organization structured data (JSON-LD).
+
 Edit the HTML files directly, or edit `tools/build.py` (which writes all seven pages with a shared header and footer) and run `python3 tools/build.py`.
 
 Brand colours: #B83A24 (terracotta), #F7F5F0 (background), #EFECE4 (panels). Fonts: Fraunces, Inter, Montserrat (Google Fonts).
