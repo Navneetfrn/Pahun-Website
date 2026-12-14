@@ -4,7 +4,13 @@ FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="p
 
 NAV = [('artisans.html', 'For artisans'), ('patrons.html', 'For patrons'), ('crafts.html', 'Explore crafts'), ('melas.html', 'Melas and meets'), ('about.html', 'About'), ('/app/', 'Try the app')]
 
-def head(title, desc, search):
+SITE = 'https://pahun.in'
+
+def url_of(fn):
+    return SITE + '/' if fn == 'index.html' else f'{SITE}/{fn}'
+
+def head(title, desc, search, fn='index.html', extra=''):
+    url = url_of(fn)
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,7 +22,10 @@ def head(title, desc, search):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="https://pahun.in/img/pahun-intro.jpg">
-<meta property="og:url" content="https://pahun.in/">
+<meta property="og:url" content="{url}">
+<link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="en-IN" href="{url}">
+<link rel="alternate" hreflang="x-default" href="{url}">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="img/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
@@ -26,7 +35,7 @@ def head(title, desc, search):
 <meta name="referrer" content="strict-origin-when-cross-origin">
 {FONTS}
 <link rel="stylesheet" href="css/site.css">
-</head>
+{extra}</head>
 <body>
 <header class="hd"><div class="wrap">
   <a class="logo" href="index.html" aria-label="Pahun home"><img src="img/logo.png" srcset="img/logo.png 1x, img/logo@2x.png 2x" alt="pahun" width="101" height="54"></a>
@@ -62,7 +71,7 @@ FOOT = '''</main>
   <div><img src="img/logo.png" srcset="img/logo.png 1x, img/logo@2x.png 2x" alt="pahun" width="120" height="65"><p class="mut">An app connecting India's artisans and patrons, with no middleman. Coming soon to Android and iPhone.</p></div>
   <div><h4>PAHUN</h4><ul><li><a href="artisans.html">For artisans</a></li><li><a href="patrons.html">For patrons</a></li><li><a href="join.html">Join the waitlist</a></li><li><a href="partners.html">Partner with us</a></li><li><a href="/app/">Try the app</a></li><li><a href="https://admin.pahun.in/" rel="nofollow">Admin</a></li></ul></div>
   <div><h4>DISCOVER</h4><ul><li><a href="crafts.html">Explore crafts</a></li><li><a href="melas.html">Melas and meets</a></li><li><a href="about.html">About the name</a></li></ul></div>
-  <div><h4>CONTACT</h4><ul><li><a href="mailto:hello@pahun.in">hello@pahun.in</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refunds.html">Refunds</a></li><li><a href="delete-account.html">Delete your account</a></li></ul></div>
+  <div><h4>CONTACT</h4><ul><li><a href="mailto:hello@pahun.in">hello@pahun.in</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refunds.html">Refunds</a></li><li><a href="delete-account.html">Delete your account</a></li><li><a href="safety.html">Stay safe from scams</a></li></ul></div>
   <div class="approw">
     <div><h4>GET THE APP</h4><p>Pahun is coming to iPhone and Android. You can use it today in your browser, and install it on your computer or phone from there.</p>
     <details class="webinfo"><summary>How to install the web app</summary><ol>
@@ -172,11 +181,22 @@ def waitlist(role='patron', tabs=True, title='Join the waitlist', sub='Be among 
   <button type="button" class="again">Add another sign-up</button>
 </div></div>'''
 
-def page(fn, title, desc, search, body):
-    open(os.path.join(OUT, fn), 'w').write(head(title, desc, search) + body + FOOT)
+PAGES = []
+
+def page(fn, title, desc, search, body, extra=''):
+    PAGES.append(fn)
+    open(os.path.join(OUT, fn), 'w').write(head(title, desc, search, fn, extra) + body + FOOT)
 
 # ---------------- HOME ----------------
+ORG_LD = '''<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Pahun","url":"https://pahun.in/","logo":"https://pahun.in/img/icons/icon-512.png","description":"Pahun is an app that connects India's artisans directly with patrons, with no middleman.","email":"hello@pahun.in","areaServed":"IN","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@pahun.in","availableLanguage":["en","hi"]}]}
+</script>
+'''
+
+SCAM_STRIP = '''<div class="alert" role="note"><div class="wrap"><b>Beware of fake Pahun calls.</b> Pahun will never ask for your OTP, PIN or bank details. <a href="safety.html">How to stay safe</a></div></div>'''
+
 home = f'''
+{SCAM_STRIP}
 <section class="wrap hero">
   <div>
     <p class="tag">CONNECTING ARTISANS &amp; PATRONS</p>
@@ -261,7 +281,7 @@ home = f'''
 page('index.html', 'Pahun: connecting artisans and patrons',
      "Pahun connects India's artisans and patrons, with no middleman. Artisans tell their story and sell worldwide; patrons follow, share, buy, gift and pre-order.",
      "The home page of a marketing website for an app that connects Indian artisans directly with patrons. It shows an animated terracotta wordmark, an endlessly turning carousel of app screens, how held payments work, a colour-coded craft map of India and links to waitlists. Like a startup landing page for a handmade crafts marketplace.",
-     home)
+     home, ORG_LD)
 
 # ---------------- ARTISANS ----------------
 art = f'''
@@ -542,7 +562,7 @@ ab = f'''
     <p class="lede">Pahun is preparing to launch on Android and iPhone. We are visiting our first artisans, setting up held payments that accept international cards, and arranging shipping partners for India and abroad.</p>
     <p class="lede">If you are an artisan, a patron, a craft organisation or a fair organiser and want to work with us, write to <a href="mailto:hello@pahun.in">hello@pahun.in</a>.</p>
   </div>
-  <div class="film" style="aspect-ratio:16/10"><img src="img/pahun-intro.jpg" alt="The pahun wordmark with tasselled threads" loading="lazy"></div>
+  <div class="film" style="aspect-ratio:16/10"><img src="img/pahun-intro.jpg" alt="The pahun wordmark with tasselled threads" loading="lazy" width="960" height="540"></div>
 </div></section>
 {CTA}
 '''
@@ -571,4 +591,14 @@ page('join.html', 'Join the Pahun waitlist',
      'A waitlist page for the Pahun app with a hanging sign-up card. Visitors choose patron or artisan and fill in a short form; patrons give name, email, country and favourite crafts, artisans give phone, craft, language, village and state. Like an early-access sign-up page.',
      jn)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pages_more.py')).read())
+
+# ---------------- sitemap.xml and robots.txt ----------------
+LOW = {'privacy.html', 'terms.html', 'refunds.html', 'delete-account.html'}
+open(os.path.join(OUT, 'sitemap.xml'), 'w').write(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + ''.join(f'  <url><loc>{url_of(fn)}</loc><priority>{"0.3" if fn in LOW else "1.0" if fn == "index.html" else "0.7"}</priority></url>\n' for fn in PAGES)
+    + f'  <url><loc>{SITE}/app/</loc><priority>0.8</priority></url>\n</urlset>\n')
+open(os.path.join(OUT, 'robots.txt'), 'w').write(
+    'User-agent: *\nAllow: /\n# Not pages: build tools and server files.\nDisallow: /tools/\nDisallow: /js/config.js\n\n'
+    f'Sitemap: {SITE}/sitemap.xml\n')
 print('ok')

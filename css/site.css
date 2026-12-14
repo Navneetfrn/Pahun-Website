@@ -289,3 +289,8 @@ p{margin:0}
 .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;border:2px solid var(--red);color:var(--red);display:grid;place-items:center;font:600 15px Fraunces,serif}
 .steps b{display:block}
 .steps p{color:var(--mut);font-size:15px}
+
+/* scam warning strip on the home page */
+.alert{background:var(--soft);border-bottom:1px solid var(--line);font-size:15px;padding:10px 0}
+.alert b{color:var(--red)}
+.alert a{color:var(--red);font-weight:600}

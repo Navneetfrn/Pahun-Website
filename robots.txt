@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+# Not pages: build tools and server files.
+Disallow: /tools/
+Disallow: /js/config.js
+
+Sitemap: https://pahun.in/sitemap.xml

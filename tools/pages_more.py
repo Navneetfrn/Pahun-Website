@@ -124,3 +124,28 @@ legal('delete-account.html', 'Delete your Pahun account', 'How to delete your Pa
 </form></div>
 <div class="done" hidden><h2>Request received</h2><p>We will contact you to confirm, then delete your account within 30 days.</p><button class="btn ghost again" type="button">Back</button></div></div>
 ''')
+
+# ---------------- SAFETY ----------------
+page('safety.html', 'Stay safe from scams | Pahun',
+     'Pahun will never ask for your OTP, PIN or bank details. How to spot fake Pahun calls and messages, and how to report them.',
+     'A plain safety page of the Pahun website warning about fake calls and messages that pretend to be from Pahun, with a list of what Pahun never asks for and how to report a scam.',
+     '''<section class="wrap legal" style="max-width:760px;padding:48px 20px"><p class="tag">STAY SAFE</p>
+<h1>Pahun will never ask for your OTP</h1>
+<p class="lede">Some people pretend to be from Pahun to steal money. Read this before you share anything with a caller.</p>
+<h2>Pahun will never</h2>
+<ul>
+<li>Ask for the one-time code (OTP) we send you. That code is only for you to type into the Pahun app.</li>
+<li>Ask for your UPI PIN, card number, CVV, net-banking password or bank details on a call, SMS or WhatsApp.</li>
+<li>Ask you to pay a fee to join Pahun, to get approved as an artisan, or to receive a payout.</li>
+<li>Ask you to install a screen-sharing or "remote support" app.</li>
+<li>Send you money by mistake and ask you to send it back.</li>
+</ul>
+<h2>If someone calls or messages you</h2>
+<ol>
+<li>Do not share any code, PIN or password. Hang up.</li>
+<li>Open the Pahun app yourself and check there. Real orders, payouts and messages from Pahun always show inside the app.</li>
+<li>Payments to artisans are made only to the bank account saved in the app, and only after the patron confirms delivery.</li>
+</ol>
+<h2>Report a scam</h2>
+<p>Write to <a href="mailto:support@pahun.in">support@pahun.in</a> with the phone number or link that contacted you. If you lost money, call the national cyber crime helpline <b>1930</b> straight away, or report it at <a href="https://cybercrime.gov.in" rel="noopener">cybercrime.gov.in</a>.</p>
+</section>''')
