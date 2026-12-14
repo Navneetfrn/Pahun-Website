@@ -47,13 +47,23 @@ for st, lst in by.items():
             im = ImageOps.fit(Image.open(os.path.join(APP, 'content/crafts', c['photo'])).convert('RGB'), (240, 240), Image.LANCZOS)
             im.save(os.path.join(IMG, fn), quality=78, optimize=True, progressive=True)
             keep.add(fn)
-            item['img'] = 'img/crafts/' + fn
+            item['img'] = '/img/crafts/' + fn
             if ph.get('credit'):
                 who = re.sub(r'^(.+?)\1$', r'\1', ph['credit'].strip())  # "Unknown authorUnknown author"
                 item['credit'] = f"Photo: {who}, {ph.get('licence', '')}".rstrip(', ')
                 item['src'] = ph.get('source', '')
         top.append(item)
-    data[st] = {'n': len(lst), 'kind': lst[0]['category'], 'top': top,
+    # The picture that fills the state on the map (as in the app): its best-known craft with a photo.
+    face = next((c for c in lst if c.get('photo')), None)
+    fill = None
+    if face:
+        fn = 'fill-' + re.sub(r'[^a-z]', '', st.lower()) + '.jpg'
+        im = Image.open(os.path.join(APP, 'content/crafts', face['photo'])).convert('RGB')
+        im.thumbnail((520, 520), Image.LANCZOS)
+        im.save(os.path.join(IMG, fn), quality=74, optimize=True, progressive=True)
+        keep.add(fn)
+        fill = {'img': '/img/crafts/' + fn, 'craft': face['name']}
+    data[st] = {'n': len(lst), 'kind': lst[0]['category'], 'top': top, 'fill': fill,
                 'all': sorted([[c['id'], c['name']] for c in lst], key=lambda x: x[1])}
 for f in os.listdir(IMG):
     if f not in keep: os.remove(os.path.join(IMG, f))

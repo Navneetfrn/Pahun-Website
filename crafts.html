@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Explore Indian crafts</title>
-<meta name="claude:search" content="A craft guide with a map of India where each state is coloured by its main kind of craft and shows how many crafts it has. Choosing a state opens one box with three or four of its crafts and photos. Below are the endangered crafts. Like a heritage atlas or museum guide.">
+<meta name="claude:search" content="A craft guide with a map of India where each state is filled with a photo of one of its crafts and shows how many crafts it has. Choosing a state opens one box with three or four of its crafts and photos. Below are the endangered crafts. Like a heritage atlas or museum guide.">
 <meta name="description" content="A map of India's GI-registered crafts, state by state, from Madhubani painting to Kanchipuram silk, and the crafts down to a few families.">
 <meta property="og:title" content="Explore Indian crafts">
 <meta property="og:description" content="A map of India's GI-registered crafts, state by state, from Madhubani painting to Kanchipuram silk, and the crafts down to a few families.">
@@ -15,6 +15,7 @@
 <meta property="og:url" content="https://pahun.in/crafts.html">
 <link rel="canonical" href="https://pahun.in/crafts.html">
 <link rel="alternate" hreflang="en-IN" href="https://pahun.in/crafts.html">
+<link rel="alternate" hreflang="hi-IN" href="https://pahun.in/hi/crafts.html">
 <link rel="alternate" hreflang="x-default" href="https://pahun.in/crafts.html">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="img/icons/favicon.svg">
@@ -31,6 +32,7 @@
 <header class="hd"><div class="wrap">
   <a class="logo" href="index.html" aria-label="Pahun home"><img src="img/logo.png" srcset="img/logo.png 1x, img/logo@2x.png 2x" alt="pahun" width="101" height="54"></a>
   <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="artisans.html">For artisans</a><a href="patrons.html">For patrons</a><a href="crafts.html">Explore crafts</a><a href="melas.html">Melas and meets</a><a href="about.html">About</a><a href="/app/">Try the app</a></nav>
+  <a class="lang" href="hi/crafts.html" hreflang="hi" lang="hi" aria-label="हिंदी में पढ़ें (Read in Hindi)">हिंदी</a>
   <a class="btn red" href="join.html">Join the waitlist</a>
 </div></header>
 <main>
@@ -38,11 +40,11 @@
 <section class="wrap" style="padding-block:clamp(28px,4vw,52px) 8px">
   <p class="tag">LEARN</p>
   <h1 style="margin-top:14px;max-width:16em">Explore India's crafts, state by state</h1>
-  <p class="lede">The Pahun guide covers <span data-count="gi">419</span> GI-registered crafts. Each state is coloured by the kind of craft it is best known for, and the number shows how many crafts it has. Choose a state to see a few of them.</p>
+  <p class="lede">The Pahun guide covers <span data-count="gi">419</span> GI-registered crafts. Each state shows a photo of one of its crafts, and the number is how many crafts it has. Choose a state to see a few of them.</p>
 </section>
 <section class="wrap" style="padding-block:24px 56px">
   <div class="learn">
-    <div><div class="mapbox" id="bigmap"></div><div class="kinds"></div>
+    <div><div class="mapbox" id="bigmap"></div>
       <p class="small" style="margin-top:14px">State boundaries: DataMeet India (CC BY 4.0). Crafts are from the GI Registry of India.</p></div>
     <div class="mapside">
       <div><input class="search" id="q" type="search" placeholder="Search a craft or state" aria-label="Search crafts"><ul class="qres" id="qres" aria-live="polite"></ul></div>

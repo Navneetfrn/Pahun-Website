@@ -1,3 +1,40 @@
+/* Hindi pages (hi/) use the same script; these are its Hindi lines. */
+var HI = document.documentElement.lang === 'hi';
+var HIJS = {
+"Link copied": "लिंक कॉपी हो गया",
+"Please add your name.": "कृपया अपना नाम लिखें।",
+"Please add a valid email.": "कृपया सही ईमेल लिखें।",
+"Please add a phone number we can reach.": "कृपया ऐसा फ़ोन नंबर लिखें जिस पर हम संपर्क कर सकें।",
+"Please fill in your craft, village or town, and state.": "कृपया अपना शिल्प, गाँव या कस्बा, और राज्य भरें।",
+"That email does not look right.": "यह ईमेल सही नहीं लग रहा।",
+"Please tell us your city.": "कृपया अपना शहर बताएँ।",
+"Please tick the box so we can contact you.": "कृपया बॉक्स पर टिक करें ताकि हम आपसे संपर्क कर सकें।",
+"You are on the artisan waitlist. Our team will call or WhatsApp you to learn about your craft and plan a verification visit.": "आप कारीगर वेटलिस्ट में शामिल हैं। हमारी टीम आपके शिल्प के बारे में जानने और सत्यापन मुलाक़ात तय करने के लिए आपको फ़ोन या WhatsApp करेगी।",
+"We have your request. We will write to you when artisans plan visits to your city.": "हमें आपका अनुरोध मिल गया। जब कारीगर आपके शहर आने की योजना बनाएँगे, हम आपको लिखेंगे।",
+"You are on the patron waitlist. We will email you when Pahun opens. Know an artisan who should be on Pahun? Share this page with them.": "आप संरक्षक वेटलिस्ट में शामिल हैं। पाहुन खुलने पर हम आपको ईमेल करेंगे। किसी ऐसे कारीगर को जानते हैं जिसे पाहुन पर होना चाहिए? उनके साथ यह पेज साझा करें।",
+"Sorry, that did not go through. Please try again in a moment.": "माफ़ कीजिए, यह नहीं भेजा जा सका। कृपया थोड़ी देर में फिर कोशिश करें।",
+"Forms open when Pahun launches. Please email hello@pahun.in for now.": "फ़ॉर्म पाहुन के लॉन्च होने पर खुलेंगे। अभी के लिए कृपया hello@pahun.in पर ईमेल करें।",
+"Add your name": "अपना नाम लिखें",
+"Add a 10-digit phone number": "10 अंकों का फ़ोन नंबर लिखें",
+"Add your city and state": "अपना शहर और राज्य लिखें",
+"Tick the box so we can contact you": "बॉक्स पर टिक करें ताकि हम आपसे संपर्क कर सकें",
+"Add the phone or email on your account": "अपने खाते का फ़ोन या ईमेल लिखें",
+"Map of India. Choose a state to see its crafts.": "भारत का नक्शा। किसी राज्य को चुनें और उसके शिल्प देखें।",
+" · coming soon": " · जल्द आ रहा है",
+"CHOOSE A STATE": "राज्य चुनें",
+"Each number is how many crafts that state has in the Pahun guide.": "हर संख्या बताती है कि पाहुन गाइड में उस राज्य के कितने शिल्प हैं।",
+"Tap a state on the map to see a few of its best-known crafts.": "नक्शे पर किसी राज्य पर टैप करें और उसके कुछ जाने-माने शिल्प देखें।",
+"Crafts coming soon": "शिल्प जल्द आ रहे हैं",
+"Close": "बंद करें",
+"Open the map in the app": "ऐप में नक्शा खोलें",
+"Photos from Wikimedia Commons:": "फ़ोटो विकिमीडिया कॉमन्स से:",
+"Tell them about Pahun": "उन्हें पाहुन के बारे में बताएँ",
+"No craft matches yet.": "अभी कोई शिल्प नहीं मिला।",
+"Artisans:": "कारीगर:",
+"Critically endangered": "गंभीर रूप से संकटग्रस्त",
+"Endangered": "संकटग्रस्त"
+};
+var T = s => (HI && HIJS[s]) || s;
 {
 /* Set this to your form backend's URL (Formspree, Google Apps Script, etc.) when hosting on pahun.in.
    Each sign-up is sent as a JSON POST. Left empty (and js/config.js empty), sign-ups are not sent anywhere. */
@@ -25,66 +62,74 @@ const LOVE = ['Madhubani','Pattachitra','Blue pottery','Bidriware','Dhokra','Cha
 const here = (location.pathname.split('/').pop() || 'index.html');
 $$('.nav a').forEach(a => { if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page'); });
 
-/* Endless screen carousel: the screens drift slowly in a loop, like beads on a thread, so there is
-   never an empty end. The card in the middle faces you; the rest turn away a little, as on a wheel.
-   Arrows, arrow keys and dragging move it either way, and it always comes round again.
-   It pauses while the pointer or keyboard focus is on it, and stays still for reduced motion. */
+/* Endless screen carousel: the screens drift in a loop, like beads on a thread, so there is never an
+   empty end. The card in the middle faces you; the rest turn away a little, as on a wheel.
+   The round arrows on either side, arrow keys and dragging move it either way, and it always comes
+   round again. It keeps moving under the mouse; it only waits while you drag it or use the keyboard
+   on it, and stays still for reduced motion. Off screen it rests, so it costs nothing. */
 $$('.loop').forEach(loop => {
   const track = loop.querySelector('.track');
   const originals = [...track.children];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const speed = still ? 0 : +(loop.dataset.speed || 28); // pixels per second
-  let setW = 0, x = 0, last = 0, held = false, glide = null, drag = null;
-  const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
-  const step = () => originals[0].offsetWidth + gap();
+  const speed = still ? 0 : +(loop.dataset.speed || 42); // pixels per second
+  let setW = 0, x = 0, last = 0, held = false, glide = null, drag = null, seen = true, raf = 0;
+  let cards = [], lefts = [], cardW = 0, stepW = 0, viewW = 0;
+  const measure = () => {
+    cards = [...track.children];
+    lefts = cards.map(n => n.offsetLeft);
+    cardW = originals[0].offsetWidth;
+    stepW = cards.length > 1 ? lefts[1] - lefts[0] : cardW;
+    viewW = loop.clientWidth;
+    setW = originals.length * stepW;
+  };
   // Copies fill the strip so there is always a screen on both sides.
   const build = () => {
     $$('.copy', track).forEach(n => n.remove());
-    setW = originals.length * step();
-    const copies = Math.max(2, Math.ceil(loop.clientWidth / setW) + 2);
+    measure();
+    const copies = Math.max(2, Math.ceil(viewW / setW) + 2);
     for (let k = 0; k < copies; k++) originals.forEach(n => {
       const c = n.cloneNode(true); c.classList.add('copy'); c.setAttribute('aria-hidden', 'true'); c.inert = true;
-      c.querySelectorAll('img').forEach(i => i.loading = 'eager');
       track.append(c);
     });
-    // start one full set in, so moving left right away still shows screens
-    if (!x) x = setW;
+    measure();
+    if (!x) x = setW; // start one full set in, so moving left right away still shows screens
   };
   const wrap = () => { while (x >= 2 * setW) x -= setW; while (x < setW) x += setW; };
+  // Positions are measured once (no layout work per frame); only transforms change.
   const paint = () => {
     wrap();
-    track.style.transform = `translate3d(${-x}px,0,0)`;
+    track.style.transform = `translate3d(${(-x).toFixed(2)}px,0,0)`;
     if (still) return;
-    const mid = loop.clientWidth / 2, s = step();
-    for (const n of track.children) {
-      const c = n.offsetLeft - x + n.offsetWidth / 2 - mid, t = Math.max(-2, Math.min(2, c / s));
-      n.style.transform = `perspective(900px) translateY(${Math.abs(t) * 6}px) rotateY(${-t * 9}deg) scale(${1 - Math.abs(t) * 0.06})`;
-      n.style.opacity = 1 - Math.abs(t) * 0.12;
+    const mid = viewW / 2;
+    for (let i = 0; i < cards.length; i++) {
+      const c = lefts[i] - x + cardW / 2 - mid;
+      if (c < -viewW || c > viewW) continue; // far off screen: leave it
+      const t = Math.max(-2, Math.min(2, c / stepW)), a = Math.abs(t);
+      cards[i].style.transform = `perspective(900px) translateY(${(a * 6).toFixed(1)}px) rotateY(${(-t * 9).toFixed(2)}deg) scale(${(1 - a * 0.06).toFixed(3)})`;
+      cards[i].style.opacity = (1 - a * 0.12).toFixed(3);
     }
   };
   const frame = now => {
-    const dt = Math.min(64, now - (last || now)); last = now;
+    raf = 0;
+    const dt = Math.min(50, now - (last || now)); last = now;
     if (glide) {
-      const k = Math.min(1, (now - glide.t0) / 520), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      const k = Math.min(1, (now - glide.t0) / 480), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
       x = glide.from + glide.by * e;
       if (k >= 1) glide = null;
     } else if (!held && !drag) x += speed * dt / 1000;
     paint();
-    requestAnimationFrame(frame);
+    if (seen || glide || drag) raf = requestAnimationFrame(frame); else last = 0;
   };
-  const move = d => { const s = step(); glide = { from: x, by: d * s, t0: performance.now() }; };
-  // arrows
-  const nav = document.querySelector(`[data-loop="${loop.id}"]`);
-  if (nav) { nav.querySelector('.prev').addEventListener('click', () => move(-1)); nav.querySelector('.next').addEventListener('click', () => move(1)); }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  const move = d => { glide = { from: x, by: d * stepW, t0: performance.now() }; kick(); };
+  $$(`[data-loop="${loop.id}"]`).forEach(b => b.addEventListener('click', () => move(b.classList.contains('prev') ? -1 : 1)));
   loop.tabIndex = 0;
   loop.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); } if (e.key === 'ArrowRight') { e.preventDefault(); move(1); } });
-  // pause while someone is looking closely
-  loop.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') held = true; });
-  loop.addEventListener('pointerleave', () => held = false);
-  loop.addEventListener('focusin', () => held = true);
-  loop.addEventListener('focusout', () => held = false);
+  // wait only while someone uses the keyboard on it
+  loop.addEventListener('focus', () => { if (loop.matches(':focus-visible')) held = true; });
+  loop.addEventListener('blur', () => held = false);
   // drag or swipe either way
-  loop.addEventListener('pointerdown', e => { drag = { x0: e.clientX, start: x, moved: false, id: e.pointerId }; glide = null; });
+  loop.addEventListener('pointerdown', e => { if (e.button) return; drag = { x0: e.clientX, start: x, moved: false, id: e.pointerId }; glide = null; kick(); });
   addEventListener('pointermove', e => {
     if (!drag || e.pointerId !== drag.id) return;
     const d = e.clientX - drag.x0;
@@ -93,16 +138,18 @@ $$('.loop').forEach(loop => {
   });
   const end = e => {
     if (!drag || e.pointerId !== drag.id) return;
-    if (drag.moved) { const s = step(), r = Math.round((x - setW) / s) * s + setW; glide = { from: x, by: r - x, t0: performance.now() }; }
-    loop.classList.remove('dragging'); drag = null;
+    if (drag.moved) { const r = Math.round((x - setW) / stepW) * stepW + setW; glide = { from: x, by: r - x, t0: performance.now() }; }
+    setTimeout(() => loop.classList.remove('dragging'), 0); drag = null; kick();
   };
   addEventListener('pointerup', end); addEventListener('pointercancel', end);
   loop.addEventListener('click', e => { if (loop.classList.contains('dragging')) e.preventDefault(); }, true);
   loop.addEventListener('dragstart', e => e.preventDefault());
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { const f = (x - setW) / setW; build(); x = setW + f * setW; }, 150); });
-  const go = () => { build(); paint(); requestAnimationFrame(frame); };
-  const first = originals[0].querySelector('img');
-  if (first && !first.complete) first.addEventListener('load', go, { once: true }); else go();
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { const f = (x - setW) / setW; build(); x = setW + f * setW; paint(); }, 150); });
+  // rest while off screen
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) kick(); }).observe(loop);
+  build(); paint(); kick();
+  // screens that load later can change nothing in width, but fonts can shift captions: measure again once
+  addEventListener('load', () => { measure(); paint(); }, { once: true });
 });
 
 /* share buttons: <div class="share" data-share="text" data-url="..."> */
@@ -112,7 +159,7 @@ $$('[data-share]').forEach(box => {
   if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(text);
   if (fb) fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
   if (cp) cp.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(url); cp.textContent = 'Link copied'; }
+    try { await navigator.clipboard.writeText(url); cp.textContent = T('Link copied'); }
     catch (e) { cp.textContent = url.replace('https://', ''); }
   });
 });
@@ -131,12 +178,30 @@ function stateMap(box, panel) {
   const tint = '#e7e2d6';
   const fill = n => MAP.crafts[n] ? (MAP.colors[MAP.crafts[n].kind] || '#b83a24') : tint;
   const small = s => Math.max(s.box[2] - s.box[0], s.box[3] - s.box[1]) < 60;
-  const shapes = MAP.states.map(s => `<g class="state${MAP.crafts[s.n] ? '' : ' none'}" data-n="${esc(s.n)}" tabindex="0" role="button" aria-label="${esc(s.n)}${MAP.crafts[s.n] ? ', ' + MAP.crafts[s.n].n + ' crafts' : ''}" style="transform-origin:${s.cx}px ${s.cy}px"><path d="${s.d}" fill="${fill(s.n)}"/></g>`).join('');
+  // As in the app: each state is filled with a photo of one of its crafts, cut to the state's shape,
+  // over its craft-kind colour. Rajasthan and Jharkhand get a drawn pattern of their craft instead.
+  const PATTERN = { Rajasthan: 'pat-blockprint', Jharkhand: 'pat-sohrai' };
+  const id = n => 'st-' + n.replace(/[^a-z]/gi, '');
+  const petal = a => `<ellipse cx="0" cy="-7" rx="3.6" ry="6.5" fill="#3E5A8A" transform="rotate(${a})"/>`;
+  const leaf = (x, y, a) => `<ellipse cx="${x}" cy="${y}" rx="3.2" ry="7" fill="#F7F5F0" transform="rotate(${a} ${x} ${y})"/>`;
+  const defs = `<defs>
+    <pattern id="pat-blockprint" patternUnits="userSpaceOnUse" width="44" height="44"><rect width="44" height="44" fill="#EFECE4"/><g transform="translate(22 22)">${[0, 60, 120, 180, 240, 300].map(petal).join('')}<circle r="3.2" fill="#EFECE4"/><circle r="1.6" fill="#3E5A8A"/></g>${[[0, 0], [44, 0], [0, 44], [44, 44]].map(([x, y]) => `<g transform="translate(${x} ${y})"><circle r="4" fill="#3E5A8A"/><circle r="1.6" fill="#EFECE4"/></g>`).join('')}${[[22, 3], [22, 41], [3, 22], [41, 22]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.3" fill="#3E5A8A"/>`).join('')}</pattern>
+    <pattern id="pat-sohrai" patternUnits="userSpaceOnUse" width="52" height="52"><rect width="52" height="52" fill="#A8693F"/><path d="M4 48 C 16 36, 12 22, 26 14 S 44 6, 48 2" stroke="#F7F5F0" stroke-width="2" fill="none" stroke-linecap="round"/>${leaf(12, 36, -40)}${leaf(19, 33, 40)}${leaf(22, 22, -30)}${leaf(30, 17, 50)}${leaf(36, 10, -20)}${[[8, 10], [16, 6], [40, 30], [46, 40], [34, 44], [44, 20]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#1D222B"/>`).join('')}</pattern>
+    ${MAP.states.filter(s => !PATTERN[s.n] && MAP.crafts[s.n] && MAP.crafts[s.n].fill).map(s => `<clipPath id="${id(s.n)}"><path d="${s.d}"/></clipPath>`).join('')}
+  </defs>`;
+  const art = s => {
+    const c = MAP.crafts[s.n];
+    if (PATTERN[s.n]) return `<path d="${s.d}" fill="url(#${PATTERN[s.n]})"/>`;
+    if (!c || !c.fill) return '';
+    const [x0, y0, x1, y1] = s.box;
+    return `<image href="${c.fill.img}" x="${x0}" y="${y0}" width="${Math.max(x1 - x0, 1)}" height="${Math.max(y1 - y0, 1)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id(s.n)})"/>`;
+  };
+  const shapes = MAP.states.map(s => `<g class="state${MAP.crafts[s.n] ? '' : ' none'}" data-n="${esc(s.n)}" tabindex="0" role="button" aria-label="${esc(s.n)}${MAP.crafts[s.n] ? ', ' + MAP.crafts[s.n].n + ' crafts' : ''}" style="transform-origin:${s.cx}px ${s.cy}px"><path d="${s.d}" fill="${fill(s.n)}"/>${art(s)}<path class="edge" d="${s.d}" fill="none"/></g>`).join('');
   const nums = MAP.states.filter(s => MAP.crafts[s.n]).map(s => {
     const r = small(s) ? 15 : 24;
     return `<g class="num" data-n="${esc(s.n)}" aria-hidden="true"><circle cx="${s.cx}" cy="${s.cy}" r="${r}"/><text x="${s.cx}" y="${s.cy + r * .36}" font-size="${r * 1.05}">${MAP.crafts[s.n].n}</text></g>`;
   }).join('');
-  box.innerHTML = `<svg viewBox="-10 -10 ${MAP.w + 20} ${MAP.h + 20}" role="group" aria-label="Map of India. Choose a state to see its crafts.">${shapes}<g class="nums">${nums}</g></svg><div class="maptip" hidden></div>`;
+  box.innerHTML = `<svg viewBox="-10 -10 ${MAP.w + 20} ${MAP.h + 20}" role="group" aria-label="${T('Map of India. Choose a state to see its crafts.')}">${defs}${shapes}<g class="nums">${nums}</g></svg><div class="maptip" hidden></div>`;
   const svg = box.querySelector('svg'), tip = box.querySelector('.maptip'), layer = svg.querySelector('.nums');
   const g = n => svg.querySelector(`.state[data-n="${CSS.escape(n)}"]`);
   let sel = null;
@@ -144,7 +209,7 @@ function stateMap(box, panel) {
   const reveal = () => { if (!sel || !panel) return; const r = panel.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 0) panel.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); };
   const tipAt = (n, el) => {
     const r = el.getBoundingClientRect(), b = box.getBoundingClientRect(), c = MAP.crafts[n];
-    tip.textContent = n + (c ? ` · ${c.n} craft${c.n === 1 ? '' : 's'}` : ' · coming soon');
+    tip.textContent = n + (c ? (HI ? ` · ${c.n} शिल्प` : ` · ${c.n} craft${c.n === 1 ? '' : 's'}`) : T(' · coming soon'));
     tip.hidden = false; tip.style.left = (r.left - b.left + r.width / 2) + 'px'; tip.style.top = (r.top - b.top + r.height * .3) + 'px';
   };
   const choose = n => {
@@ -181,18 +246,18 @@ function stateMap(box, panel) {
 function showState(panel, n, close) {
   if (!panel) return;
   if (!n) {
-    panel.innerHTML = `<div class="stbox empty"><p class="tag">CHOOSE A STATE</p><h3>Each number is how many crafts that state has in the Pahun guide.</h3><p class="small">Tap a state on the map to see a few of its best-known crafts.</p></div>`;
+    panel.innerHTML = `<div class="stbox empty"><p class="tag">${T('CHOOSE A STATE')}</p><h3>${T('Each number is how many crafts that state has in the Pahun guide.')}</h3><p class="small">${T('Tap a state on the map to see a few of its best-known crafts.')}</p></div>`;
     return;
   }
   const c = MAP.crafts[n];
   const tile = t => `<a class="ctile" href="/app/craft/${encodeURIComponent(t.id)}">${t.img ? `<img src="${t.img}" alt="${esc(t.name)}" width="120" height="120" loading="lazy"${t.credit ? ` title="${esc(t.credit)}"` : ''}>` : `<span class="noimg" style="background:${MAP.colors[t.kind] || '#b83a24'}">${esc(t.name.charAt(0))}</span>`}<span class="ct"><b>${esc(t.name)}</b><small>${esc(t.kind)}</small></span></a>`;
   const credits = c ? c.top.filter(t => t.credit) : [];
   panel.innerHTML = `<div class="stbox" role="region" aria-live="polite" aria-label="${esc(n)}">
-    <div class="sthead"><div><h3>${esc(n)}</h3><p class="small">${c ? `${c.n} craft${c.n === 1 ? '' : 's'} in the Pahun guide` : 'Crafts coming soon'}</p></div><button type="button" class="x" aria-label="Close">×</button></div>
+    <div class="sthead"><div><h3>${esc(n)}</h3><p class="small">${c ? (HI ? `पाहुन गाइड में ${c.n} शिल्प` : `${c.n} craft${c.n === 1 ? '' : 's'} in the Pahun guide`) : T('Crafts coming soon')}</p></div><button type="button" class="x" aria-label="${T('Close')}">×</button></div>
     ${c ? `<div class="ctiles">${c.top.map(tile).join('')}</div>
-    <div class="stfoot"><a class="btn line" href="/app/map">${c.n > c.top.length ? `See all ${c.n} in the app` : 'Open the map in the app'}</a></div>
-    ${credits.length ? `<p class="credit">Photos from Wikimedia Commons: ${credits.map(t => t.src ? `<a href="${esc(t.src)}" target="_blank" rel="noopener">${esc(t.credit.replace('Photo: ', ''))}</a>` : esc(t.credit.replace('Photo: ', ''))).join('; ')}.</p>` : ''}`
-    : `<p class="mut" style="margin-top:10px">We are still adding crafts from ${esc(n)}. Know a maker from here?</p><div class="stfoot"><a class="btn line" href="join.html#artisan">Tell them about Pahun</a></div>`}
+    <div class="stfoot"><a class="btn line" href="/app/map">${c.n > c.top.length ? (HI ? `ऐप में सभी ${c.n} देखें` : `See all ${c.n} in the app`) : T('Open the map in the app')}</a></div>
+    ${credits.length ? `<p class="credit">${T('Photos from Wikimedia Commons:')} ${credits.map(t => t.src ? `<a href="${esc(t.src)}" target="_blank" rel="noopener">${esc(t.credit.replace('Photo: ', ''))}</a>` : esc(t.credit.replace('Photo: ', ''))).join('; ')}.</p>` : ''}`
+    : `<p class="mut" style="margin-top:10px">${HI ? `हम ${esc(n)} के शिल्प अभी जोड़ रहे हैं। यहाँ के किसी कारीगर को जानते हैं?` : `We are still adding crafts from ${esc(n)}. Know a maker from here?`}</p><div class="stfoot"><a class="btn line" href="join.html#artisan">${T('Tell them about Pahun')}</a></div>`}
   </div>`;
   panel.querySelector('.x').addEventListener('click', () => close && close());
 }
@@ -208,16 +273,16 @@ if (q && MAP) {
     const v = q.value.trim().toLowerCase();
     if (!v) { out.innerHTML = ''; return; }
     const hits = every.filter(x => (x.name + ' ' + x.st).toLowerCase().includes(v)).slice(0, 6);
-    out.innerHTML = hits.length ? hits.map(x => `<li><a href="/app/craft/${encodeURIComponent(x.id)}">${esc(x.name)}</a><button type="button" class="chip" data-st="${esc(x.st)}">${esc(x.st)}</button></li>`).join('') : '<li class="mut">No craft matches yet.</li>';
+    out.innerHTML = hits.length ? hits.map(x => `<li><a href="/app/craft/${encodeURIComponent(x.id)}">${esc(x.name)}</a><button type="button" class="chip" data-st="${esc(x.st)}">${esc(x.st)}</button></li>`).join('') : `<li class="mut">${T('No craft matches yet.')}</li>`;
   });
   out.addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b && bigMap) { bigMap.choose(b.dataset.st); document.getElementById('bigmap').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
 }
 const risk = document.getElementById('risk');
 if (risk) {
   const show = CRAFTS.filter(c => statusOf(c.status)[0].includes('ndangered')).sort((a, b) => a.status.localeCompare(b.status) || a.name.localeCompare(b.name));
-  risk.innerHTML = show.map(c => `<details class="rk"><summary><span><b>${esc(c.name)}</b><small>${esc(c.place)}, ${esc(c.state)}</small></span><span class="st"><i style="background:${statusOf(c.status)[1]};box-shadow:inset 0 0 0 1.5px #b83a24"></i>${esc(statusOf(c.status)[0])}</span></summary>
-    <p>${esc(c.history)}</p><p class="small" style="margin-top:8px">Artisans: ${esc(c.count)}</p>
-    <p class="add"><a href="join.html#artisan">Know someone who makes ${esc(c.name)}? Tell them about Pahun</a></p></details>`).join('');
+  risk.innerHTML = show.map(c => `<details class="rk"><summary><span><b>${esc(c.name)}</b><small>${esc(c.place)}, ${esc(c.state)}</small></span><span class="st"><i style="background:${statusOf(c.status)[1]};box-shadow:inset 0 0 0 1.5px #b83a24"></i>${esc(T(statusOf(c.status)[0]))}</span></summary>
+    <p>${esc(c.history)}</p><p class="small" style="margin-top:8px">${T('Artisans:')} ${esc(c.count)}</p>
+    <p class="add"><a href="join.html#artisan">${HI ? `${esc(c.name)} बनाने वाले किसी को जानते हैं? उन्हें पाहुन के बारे में बताएँ` : `Know someone who makes ${esc(c.name)}? Tell them about Pahun`}</a></p></details>`).join('');
 }
 
 /* waitlist forms */
@@ -244,15 +309,15 @@ $$('.wl').forEach(wl => {
     addEventListener('hashchange', fromHash); setRole(role); fromHash();
   }
   const check = (f, d, r) => {
-    if (!d.name.trim()) return 'Please add your name.';
-    if (r !== 'artisan' && !/^\S+@\S+\.\S+$/.test(d.email)) return 'Please add a valid email.';
+    if (!d.name.trim()) return T('Please add your name.');
+    if (r !== 'artisan' && !/^\S+@\S+\.\S+$/.test(d.email)) return T('Please add a valid email.');
     if (r === 'artisan') {
-      if (d.phone.replace(/\D/g, '').length < 8) return 'Please add a phone number we can reach.';
-      if (!d.craft.trim() || !d.place.trim() || !d.state.trim()) return 'Please fill in your craft, village or town, and state.';
-      if (d.email && !/^\S+@\S+\.\S+$/.test(d.email)) return 'That email does not look right.';
+      if (d.phone.replace(/\D/g, '').length < 8) return T('Please add a phone number we can reach.');
+      if (!d.craft.trim() || !d.place.trim() || !d.state.trim()) return T('Please fill in your craft, village or town, and state.');
+      if (d.email && !/^\S+@\S+\.\S+$/.test(d.email)) return T('That email does not look right.');
     }
-    if (r === 'host' && !d.city.trim()) return 'Please tell us your city.';
-    if (!f.consent.checked) return 'Please tick the box so we can contact you.';
+    if (r === 'host' && !d.city.trim()) return T('Please tell us your city.');
+    if (!f.consent.checked) return T('Please tick the box so we can contact you.');
     return '';
   };
   // Names, phone numbers and emails are never kept in the browser (older versions did: clear them).
@@ -283,15 +348,15 @@ $$('.wl').forEach(wl => {
         const res = await fetch(WAITLIST_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d) });
         if (!res.ok) throw new Error();
       }
-      done.querySelector('h2').textContent = `Thank you, ${d.name.trim().split(/\s+/)[0]}`;
+      done.querySelector('h2').textContent = (HI ? `धन्यवाद, ${d.name.trim().split(/\s+/)[0]}` : `Thank you, ${d.name.trim().split(/\s+/)[0]}`);
       done.querySelector('p').textContent = r === 'artisan'
-        ? 'You are on the artisan waitlist. Our team will call or WhatsApp you to learn about your craft and plan a verification visit.'
-        : r === 'host' ? 'We have your request. We will write to you when artisans plan visits to your city.'
-        : 'You are on the patron waitlist. We will email you when Pahun opens. Know an artisan who should be on Pahun? Share this page with them.';
+        ? T('You are on the artisan waitlist. Our team will call or WhatsApp you to learn about your craft and plan a verification visit.')
+        : r === 'host' ? T('We have your request. We will write to you when artisans plan visits to your city.')
+        : T('You are on the patron waitlist. We will email you when Pahun opens. Know an artisan who should be on Pahun? Share this page with them.');
       view.hidden = true; done.hidden = false;
       f.reset();
     } catch (x) {
-      err.textContent = x && x.userMessage ? x.userMessage : 'Sorry, that did not go through. Please try again in a moment.';
+      err.textContent = x && x.userMessage ? x.userMessage : T('Sorry, that did not go through. Please try again in a moment.');
       PahunForms.reset(f);
     } finally { btn.disabled = false; }
   };
@@ -350,11 +415,11 @@ var PahunForms = (function () {
         if (m) return;
         btn.disabled = true;
         try {
-          if (!live()) throw Object.assign(new Error('preview'), { userMessage: 'Forms open when Pahun launches. Please email hello@pahun.in for now.' });
+          if (!live()) throw Object.assign(new Error('preview'), { userMessage: T('Forms open when Pahun launches. Please email hello@pahun.in for now.') });
           await send(build.fn, { ...build.body(d), captcha: token(f) });
           wl.querySelector('.formview').hidden = true; wl.querySelector('.done').hidden = false; f.reset();
         } catch (x) {
-          err.textContent = (x && x.userMessage) || 'Sorry, that did not go through. Please try again in a moment.';
+          err.textContent = (x && x.userMessage) || T('Sorry, that did not go through. Please try again in a moment.');
           reset(f);
         } finally { btn.disabled = false; }
       });
@@ -365,12 +430,12 @@ var PahunForms = (function () {
     const digits = (s) => String(s || '').replace(/\D/g, '');
     wire('form.fX', {
       fn: 'apply',
-      check: (d) => !d.name ? 'Add your name' : digits(d.phone).length < 10 ? 'Add a 10-digit phone number' : !d.city || !d.state ? 'Add your city and state' : !d.consent ? 'Tick the box so we can contact you' : '',
+      check: (d) => !d.name ? T('Add your name') : digits(d.phone).length < 10 ? T('Add a 10-digit phone number') : !d.city || !d.state ? T('Add your city and state') : !d.consent ? T('Tick the box so we can contact you') : '',
       body: (d) => ({ type: d.type, name: d.name, org: d.org, phone: (d.cc || '+91') + digits(d.phone), email: d.email, city: d.city, state: d.state, about: d.about, source: 'website' }),
     });
     wire('form.fD', {
       fn: 'collect',
-      check: (d) => !d.name ? 'Add your name' : !d.phone && !d.email ? 'Add the phone or email on your account' : '',
+      check: (d) => !d.name ? T('Add your name') : !d.phone && !d.email ? T('Add the phone or email on your account') : '',
       body: (d) => ({ kind: 'contact', topic: 'Privacy', name: d.name, phone: d.phone, email: d.email, message: 'Please delete my Pahun account and data.' }),
     });
   });

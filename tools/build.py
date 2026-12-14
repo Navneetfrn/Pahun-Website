@@ -28,6 +28,7 @@ def head(title, desc, search, fn='index.html', extra=''):
 <meta property="og:url" content="{url}">
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="en-IN" href="{url}">
+<link rel="alternate" hreflang="hi-IN" href="{SITE}/hi/{"" if fn == "index.html" else fn}">
 <link rel="alternate" hreflang="x-default" href="{url}">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="img/icons/favicon.svg">
@@ -44,6 +45,7 @@ def head(title, desc, search, fn='index.html', extra=''):
 <header class="hd"><div class="wrap">
   <a class="logo" href="index.html" aria-label="Pahun home"><img src="img/logo.png" srcset="img/logo.png 1x, img/logo@2x.png 2x" alt="pahun" width="101" height="54"></a>
   <nav class="nav" aria-label="Main">{''.join(f'<a href="{h}">{t}</a>' for h, t in NAV)}</nav>
+  <a class="lang" href="hi/{fn}" hreflang="hi" lang="hi" aria-label="हिंदी में पढ़ें (Read in Hindi)">हिंदी</a>
   <a class="btn red" href="join.html">Join the waitlist</a>
 </div></header>
 <main>
@@ -99,9 +101,11 @@ FOOT = '''</main>
 def shot(name, alt):
     return f'<div class="shot"><img src="img/app/{name}.jpg" alt="{alt}" loading="lazy" width="520" height="1126"></div>'
 
-def reel(rid, items):
+def reel(rid, items, inset=False):
     figs = ''.join(f'<figure>{shot(n, a)}<figcaption><b>{t}</b><span>{s}</span></figcaption></figure>' for n, a, t, s in items)
-    return f'<div class="loop" id="{rid}" aria-roledescription="carousel" aria-label="Screens from the Pahun app"><div class="track">{figs}</div></div>'
+    return (f'<div class="loopwrap{' inset' if inset else ''}"><div class="loop" id="{rid}" aria-roledescription="carousel" aria-label="Screens from the Pahun app"><div class="track">{figs}</div></div>'
+            f'<button type="button" class="side prev" data-loop="{rid}" aria-label="Previous screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'
+            f'<button type="button" class="side next" data-loop="{rid}" aria-label="Next screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>')
 
 def reelnav(rid):
     return f'<div class="reelnav" data-loop="{rid}"><button type="button" class="prev" aria-label="Previous screen">←</button><button type="button" class="next" aria-label="Next screen">→</button></div>'
@@ -191,6 +195,12 @@ def page(fn, title, desc, search, body, extra=''):
     PAGES.append(fn)
     open(os.path.join(OUT, fn), 'w').write(head(title, desc, search, fn, extra) + body + FOOT)
 
+DICT = '''<div class="dict" role="group" aria-label="Dictionary entry: pahun">
+    <p class="hw"><dfn lang="en">pahun</dfn> <span class="dev" lang="hi">(पाहुन)</span></p>
+    <p class="pron"><span class="ipa" title="International Phonetic Alphabet">/ˈpaː.ɦʊn/</span><span class="say">say <b>PAA</b>-hoon</span><i>noun</i></p>
+    <p class="def"><b>1.</b> An honoured guest.</p>
+  </div>'''
+
 # ---------------- HOME ----------------
 ORG_LD = '''<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Pahun","url":"https://pahun.in/","logo":"https://pahun.in/img/icons/icon-512.png","description":"Pahun is an app that connects India's artisans directly with patrons, with no middleman.","email":"hello@pahun.in","areaServed":"IN","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@pahun.in","availableLanguage":["en","hi"]}]}
@@ -218,7 +228,7 @@ home = f'''
 
 <section class="band white">
   <div class="wrap">
-    <div class="head"><div><h2>Every maker gets a page. Every piece carries its story.</h2><p class="lede">The Pahun app as it is today. Try it in your browser at <a href="/app/">pahun.in/app</a>.</p></div>{reelnav('homereel')}</div>
+    <div class="head"><div><h2>Every maker gets a page. Every piece carries its story.</h2><p class="lede">The Pahun app as it is today. Try it in your browser at <a href="/app/">pahun.in/app</a>.</p></div></div>
     {reel('homereel', [
       ('profile', 'Artisan profile screen', 'Meet the maker', 'Story, village, GI tag and a short video of the craft.'),
       ('product', 'A piece with its story and price', 'The story of each piece', 'Why it was made, what the symbols mean, how long it took.'),
@@ -257,10 +267,10 @@ home = f'''
 </div></section>
 
 <section class="band"><div class="wrap split" style="align-items:start">
-  <div><div class="mapbox" id="minimap" style="max-width:520px;width:100%;margin-inline:auto"></div><div class="kinds"></div></div>
+  <div><div class="mapbox" id="minimap" style="max-width:520px;width:100%;margin-inline:auto"></div></div>
   <div>
     <h2>India's crafts, state by state.</h2>
-    <p class="lede">The Pahun guide covers <span data-count="gi">419</span> crafts from <span data-count="states">30</span> states and union territories, from Madhubani painting to Kanchipuram silk. Colours show the kind of craft each state is best known for. <span data-count="Critically endangered">4</span> crafts are already down to a few families.</p>
+    <p class="lede">The Pahun guide covers <span data-count="gi">419</span> crafts from <span data-count="states">30</span> states and union territories, from Madhubani painting to Kanchipuram silk. Each state shows a photo of one of its crafts, and the number is how many crafts it has. <span data-count="Critically endangered">4</span> crafts are already down to a few families.</p>
     <div id="minibox" style="margin-top:22px"></div>
     <div class="btns"><a class="btn red" href="crafts.html">Explore the crafts</a></div>
   </div>
@@ -273,11 +283,17 @@ home = f'''
     <ul class="ticks"><li>Melas that repeat every year, with their next dates</li><li>Classes in person, with limited seats. Many are free</li><li>City meets organised by patrons, for patrons</li></ul>
     <div class="btns"><a class="btn line" href="melas.html">See melas, classes and meets</a></div>
   </div>
-  <div class="phones">{shot('classes', 'Offline classes screen')}{shot('meets', 'City meets screen')}</div>
+  {reel('meetreel', [
+      ('classes', 'Offline classes in your city', 'Classes in your city', 'Artisans teach in person.'),
+      ('class', 'Booking a seat at a class', 'Book a seat', 'Seats are limited, so book early.'),
+      ('meets', 'City meets organised by patrons', 'City meets', 'Organised by patrons, for patrons.'),
+      ('melas', 'Melas that come back every year', 'Melas, every year', 'A reminder when yours comes round.'),
+      ('learn', 'Learn screen', 'Learn', 'Videos, masters and teachers.'),
+    ], inset=True)}
 </div></section>
 
 <section class="band"><div class="wrap name">
-  <q>Pahun means honoured guest.</q>
+  {DICT}
   <p>The word comes from Maithili, the language of Mithila, home of Madhubani painting. On Pahun, every patron is welcomed into the maker's world, and every maker is honoured for their craft. <a href="about.html">More about Pahun</a></p>
 </div></section>
 {CTA}
@@ -435,11 +451,11 @@ cr = f'''
 <section class="wrap" style="padding-block:clamp(28px,4vw,52px) 8px">
   <p class="tag">LEARN</p>
   <h1 style="margin-top:14px;max-width:16em">Explore India's crafts, state by state</h1>
-  <p class="lede">The Pahun guide covers <span data-count="gi">419</span> GI-registered crafts. Each state is coloured by the kind of craft it is best known for, and the number shows how many crafts it has. Choose a state to see a few of them.</p>
+  <p class="lede">The Pahun guide covers <span data-count="gi">419</span> GI-registered crafts. Each state shows a photo of one of its crafts, and the number is how many crafts it has. Choose a state to see a few of them.</p>
 </section>
 <section class="wrap" style="padding-block:24px 56px">
   <div class="learn">
-    <div><div class="mapbox" id="bigmap"></div><div class="kinds"></div>
+    <div><div class="mapbox" id="bigmap"></div>
       <p class="small" style="margin-top:14px">State boundaries: DataMeet India (CC BY 4.0). Crafts are from the GI Registry of India.</p></div>
     <div class="mapside">
       <div><input class="search" id="q" type="search" placeholder="Search a craft or state" aria-label="Search crafts"><ul class="qres" id="qres" aria-live="polite"></ul></div>
@@ -462,7 +478,7 @@ cr = f'''
 ''' + CTA
 page('crafts.html', 'Explore Indian crafts',
      "A map of India's GI-registered crafts, state by state, from Madhubani painting to Kanchipuram silk, and the crafts down to a few families.",
-     'A craft guide with a map of India where each state is coloured by its main kind of craft and shows how many crafts it has. Choosing a state opens one box with three or four of its crafts and photos. Below are the endangered crafts. Like a heritage atlas or museum guide.',
+     'A craft guide with a map of India where each state is filled with a photo of one of its crafts and shows how many crafts it has. Choosing a state opens one box with three or four of its crafts and photos. Below are the endangered crafts. Like a heritage atlas or museum guide.',
      cr)
 
 # ---------------- MELAS ----------------
@@ -542,7 +558,7 @@ page('melas.html', 'Pahun melas and meets',
 ab = f'''
 <section class="wrap" style="padding-block:clamp(36px,5vw,72px) 0">
   <div class="name">
-    <div><p class="tag">ABOUT PAHUN</p><q style="display:block;margin-top:16px">Pahun means honoured guest.</q></div>
+    <div><p class="tag" style="margin-bottom:14px">ABOUT PAHUN</p>{DICT}</div>
     <p>The word comes from Maithili, the language of Mithila in Bihar, home of Madhubani painting. That is the spirit of the app: every patron is welcomed into the maker's world, and every maker is honoured for their craft.</p>
   </div>
   {tassels()}
@@ -601,8 +617,13 @@ LOW = {'privacy.html', 'terms.html', 'refunds.html', 'delete-account.html'}
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{url_of(fn)}</loc><priority>{"0.3" if fn in LOW else "1.0" if fn == "index.html" else "0.7"}</priority></url>\n' for fn in PAGES)
+    + ''.join(f'  <url><loc>{SITE}/hi/{"" if fn == "index.html" else fn}</loc><priority>0.5</priority></url>\n' for fn in PAGES if fn not in LOW)
     + f'  <url><loc>{SITE}/app/</loc><priority>0.8</priority></url>\n</urlset>\n')
 open(os.path.join(OUT, 'robots.txt'), 'w').write(
     'User-agent: *\nAllow: /\n# Not pages: build tools and server files.\nDisallow: /tools/\nDisallow: /js/config.js\n\n'
     f'Sitemap: {SITE}/sitemap.xml\n')
 print('ok')
+
+# Hindi pages (hi/), from tools/hi.json
+import subprocess, sys
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hindi.py')], check=True)
