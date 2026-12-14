@@ -21,12 +21,16 @@ def head(title, desc, search, fn='index.html', extra=''):
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://pahun.in/img/pahun-intro.jpg">
+<meta property="og:image" content="https://pahun.in/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="{url}">
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="en-IN" href="{url}">
 <link rel="alternate" hreflang="x-default" href="{url}">
 <link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="img/icons/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="img/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
