@@ -34,10 +34,10 @@
     <meta property="og:title" content="Pahun · Indian crafts, straight from the artisan" />
     <meta property="og:description" content="Discover crafts, follow makers and buy straight from the artisan." />
     <meta property="og:url" content="https://pahun.in/app/" />
-    <meta property="og:image" content="https://pahun.in/app/icon-1024.png" />
-    <meta property="og:image:width" content="1024" />
-    <meta property="og:image:height" content="1024" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://pahun.in/app/og-image-1200x630.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <style id="pahun-polish-css">
       /* Nothing scrolls sideways; the app fills the visible screen as phone toolbars show and hide. */
       html, body { overflow-x: hidden; }
@@ -47,7 +47,9 @@
         outline: 3px solid #B83A24 !important; outline-offset: 2px; }
     </style>
     <link rel="manifest" href="/app/manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="/app/icon-1024.png" />
+    <link rel="apple-touch-icon" href="/app/apple-touch-icon.png" />
+    <link rel="icon" href="/app/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/app/favicon.ico" sizes="any" />
     <style id="pahun-frame-css">
       html.pahun-desktop, html.pahun-desktop body { height: 100%; margin: 0; overflow: hidden; }
       html.pahun-desktop body { background: #EFECE4; font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; color: #26221E; }
@@ -95,7 +97,7 @@ if (!/^\/app(\/|$)/.test(location.pathname)) {
   });
 }</script>
   <script>(function(){
-  var R='df7f29c96586', K='pahun-reloaded-at';
+  var R='49228d99f726', K='pahun-reloaded-at';
   function check(){
     if (!window.fetch) return;
     fetch('/app/version.json?t=' + Date.now(), { cache: 'no-store' })
@@ -122,7 +124,7 @@ if (!/^\/app(\/|$)/.test(location.pathname)) {
   <script>
 (function () {
   if (window.__PAHUN_NOT_FOUND__) return;
-  var srcs = ["/app/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js","/app/_expo/static/js/web/__common-a6e4da61070077dbcfb6c45907e7c95e.js","/app/_expo/static/js/web/entry-b1fb6e6ae5eb74c5ed0878860e64733e.js"];
+  var srcs = ["/app/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js","/app/_expo/static/js/web/__common-cdea58963575c66314e7e0e1fe3177a3.js","/app/_expo/static/js/web/entry-b1fb6e6ae5eb74c5ed0878860e64733e.js"];
   var framed = window.self !== window.top;
   var wide = window.matchMedia('(min-width: 700px) and (min-height: 560px) and (hover: hover)').matches;
   var off = /[?&]frame=0\b/.test(location.search);
