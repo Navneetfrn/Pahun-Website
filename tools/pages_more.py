@@ -53,7 +53,7 @@ def legal(fn, title, desc, body):
          f'<section class="wrap legal" style="max-width:760px;padding:48px 20px"><p class="tag">LAST UPDATED 11 DECEMBER 2026</p><h1>{title}</h1>{body}</section>')
 
 legal('privacy.html', 'Privacy notice', 'What Pahun collects, why, where it is kept, for how long, and your rights.', '''
-<p>Pahun (“we”) runs the Pahun app and pahun.in. This notice explains what personal data we collect and what we do with it, under India's Digital Personal Data Protection Act, 2023. Questions or requests: <a href="mailto:privacy@pahun.in">privacy@pahun.in</a>.</p>
+<p>Pahun (“we”) is run by Techshy Private Limited, 102, Avanti, IIT Delhi, Hauz Khas, New Delhi 110016, India, which runs the Pahun app and pahun.in. This notice explains what personal data we collect and what we do with it, under India's Digital Personal Data Protection Act, 2023. Questions or requests: <a href="mailto:privacy@pahun.in">privacy@pahun.in</a>.</p>
 <h2>What we collect</h2>
 <ul>
 <li><b>Account</b>: your phone number (to sign in with a one-time code), your name, city and state, the role you chose (patron or artisan) and your language.</li>
@@ -82,7 +82,7 @@ legal('privacy.html', 'Privacy notice', 'What Pahun collects, why, where it is k
 <li>App error reports: 90 days. Server logs: up to 365 days. Notification history: 30 days. Partner applications that are not approved: 2 years.</li>
 </ul>
 <h2>Your rights</h2>
-<p>You can see and correct your data in the app, withdraw consent (for example switch off notifications), and delete your account from the app (Settings → Delete account) or from <a href="delete-account.html">this page</a>. You can also ask us for a summary of your data or raise a grievance with our Grievance Officer at <a href="mailto:privacy@pahun.in">privacy@pahun.in</a>; we reply within 30 days. If you are not satisfied you may complain to the Data Protection Board of India.</p>
+<p>You can see and correct your data in the app, withdraw consent (for example switch off notifications), and delete your account from the app (Settings → Delete account) or from <a href="delete-account.html">this page</a>. You can also ask us for a summary of your data or raise a grievance with our Grievance Officer, Navneet Kumar (Techshy Private Limited, 102, Avanti, IIT Delhi, Hauz Khas, New Delhi 110016), at <a href="mailto:privacy@pahun.in">privacy@pahun.in</a>; we acknowledge within 24 hours and reply within 30 days. If you are not satisfied you may complain to the Data Protection Board of India.</p>
 <h2>Children</h2>
 <p>Pahun is for people aged 18 and over. We do not knowingly collect data from children.</p>
 <h2>Security and breaches</h2>
@@ -94,7 +94,7 @@ legal('terms.html', 'Terms of use', 'The rules for using Pahun as a patron, arti
 <h2>Who can use Pahun</h2><p>You must be 18 or older and give true details. One person, one account. Artisans and partners are checked by our team before they can sell or work with us.</p>
 <h2>Buying</h2><p>Prices are set by artisans and shown in rupees (other currencies are estimates). When you pay, Pahun holds the money and releases the artisan's share when you confirm delivery, or 7 days after the courier marks it delivered. Pahun keeps a platform fee from each sale, shown at checkout. Handmade pieces vary a little from their photos; that is not a defect.</p>
 <h2>Selling (artisans)</h2><p>You must own or have made what you list, describe it honestly, ship within the time shown, and pack it well. Pahun may edit uploads for clarity (with your story kept) and may decline or remove listings. Payouts go to the account you gave after your verification.</p>
-<h2>Not allowed</h2><p>Fake or copied work, wrong GI claims, abuse or harassment, sharing contact details to avoid Pahun's protection, automated access or scraping, and anything illegal. We may suspend accounts that break these rules.</p>
+<h2>Not allowed</h2><p>Fake or copied work, wrong GI claims, abuse or harassment, sharing contact details to avoid Pahun's protection, automated access or scraping, and anything illegal. We have zero tolerance for objectionable content (nudity, hate, threats, harassment or abuse) and for people who post it. Anyone can report a post, note or person, or block them, from inside the app; we review reports within 24 hours, remove the content and remove the person who posted it.</p>
 <h2>Liability</h2><p>Pahun connects patrons and artisans and holds payments. To the extent the law allows, we are not liable for indirect losses, and our liability for an order is limited to the amount paid for it.</p>
 <h2>Changes and law</h2><p>We may update these terms and will tell you in the app before big changes take effect. Indian law applies; courts in India have jurisdiction. Contact: <a href="mailto:hello@pahun.in">hello@pahun.in</a>.</p>
 ''')
