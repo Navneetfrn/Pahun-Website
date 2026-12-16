@@ -1,0 +1,33 @@
+# Publishes pahun.in from GitHub Actions, leaving out files that should not be public
+# (README.md, tools/, .htaccess, _headers, _redirects, .github/).
+# Needs Settings > Pages > Source set to "GitHub Actions". Until then, run it by hand only.
+name: Publish website
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy public files
+        run: |
+          mkdir _site
+          rsync -a --exclude='.git' --exclude='.github' --exclude='tools' --exclude='README.md' \
+            --exclude='.htaccess' --exclude='_headers' --exclude='_redirects' --exclude='_site' ./ _site/
+          test -f _site/index.html && test -f _site/CNAME && test -f _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

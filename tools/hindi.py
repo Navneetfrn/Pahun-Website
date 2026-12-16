@@ -14,7 +14,7 @@ from bs4 import BeautifulSoup, NavigableString, Comment
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 DICT = os.path.join(ROOT, 'tools', 'hi.json')
 PAGES = ['index.html', 'artisans.html', 'patrons.html', 'crafts.html', 'melas.html', 'about.html', 'join.html',
-         'partners.html', 'safety.html', 'privacy.html', 'terms.html', 'refunds.html', 'delete-account.html']
+         'partners.html', 'safety.html', 'privacy.html', 'terms.html', 'refunds.html', 'delete-account.html', 'get.html']
 # Legal pages keep their English text (a lawyer must approve any translation); only the menus change.
 LEGAL = {'privacy.html', 'terms.html', 'refunds.html'}
 BLOCK = {'address', 'article', 'aside', 'blockquote', 'details', 'div', 'dl', 'fieldset', 'figure', 'footer', 'form',

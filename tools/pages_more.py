@@ -10,8 +10,8 @@ pt = '''
     <h1 style="margin-top:14px">Grow with India's artisans.</h1>
     <p class="lede">Deliver orders, bring artisans and patrons to Pahun as an agent, advertise to people who love handmade, or stock artisans' work in your shop.</p>
     <div class="g2" style="margin-top:30px;max-width:560px">
-      <div><h3>How it works</h3><p class="mut">Send the form. Our team checks every application, calls you, and may ask for papers. Nobody is approved automatically.</p></div>
-      <div><h3>Artisans</h3><p class="mut">Artisans join from the <a href="join.html#artisan">artisan form</a> or the app, so we can plan a verification visit.</p></div>
+      <div><h2 class="h3">How it works</h2><p class="mut">Send the form. Our team checks every application, calls you, and may ask for papers. Nobody is approved automatically.</p></div>
+      <div><h2 class="h3">Artisans</h2><p class="mut">Artisans join from the <a href="join.html#artisan">artisan form</a> or the app, so we can plan a verification visit.</p></div>
     </div>
   </div>
   <div class="wl" data-role="partner"><div class="formview">
@@ -149,3 +149,17 @@ page('safety.html', 'Stay safe from scams | Pahun',
 <h2>Report a scam</h2>
 <p>Write to <a href="mailto:support@pahun.in">support@pahun.in</a> with the phone number or link that contacted you. If you lost money, call the national cyber crime helpline <b>1930</b> straight away, or report it at <a href="https://cybercrime.gov.in" rel="noopener">cybercrime.gov.in</a>.</p>
 </section>''')
+
+# ---------------- GET THE APP (/get) ----------------
+# One link for printed QR codes and posters. js/get.js sends Android and iPhone visitors to their
+# store once the store links are set there; until then everyone sees this page.
+page('get.html', 'Get the Pahun app',
+     'Get Pahun on Android or iPhone, or use it today in your browser.',
+     'A short page of the Pahun website that sends phones to the right app store, and shows store badges and an Open in browser button to everyone else. Like a download landing page.',
+     '''<section class="wrap getpage" style="max-width:760px;padding:64px 20px;text-align:center">
+  <p class="tag">GET THE APP</p>
+  <h1 style="margin:14px 0 12px">Get Pahun on your phone</h1>
+  <p class="lede" style="margin:0 auto 28px;max-width:34em">Pahun is coming to iPhone and Android. You can use it today in your browser, and install it on your computer or phone from there.</p>
+  ''' + GETAPP + '''
+  <p class="mut" style="margin-top:26px"><a href="index.html">More about Pahun</a></p>
+</section>''', extra='<script src="js/get.js" defer></script>\n')

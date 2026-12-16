@@ -246,14 +246,14 @@ function stateMap(box, panel) {
 function showState(panel, n, close) {
   if (!panel) return;
   if (!n) {
-    panel.innerHTML = `<div class="stbox empty"><p class="tag">${T('CHOOSE A STATE')}</p><h3>${T('Each number is how many crafts that state has in the Pahun guide.')}</h3><p class="small">${T('Tap a state on the map to see a few of its best-known crafts.')}</p></div>`;
+    panel.innerHTML = `<div class="stbox empty"><p class="tag">${T('CHOOSE A STATE')}</p><h2>${T('Each number is how many crafts that state has in the Pahun guide.')}</h2><p class="small">${T('Tap a state on the map to see a few of its best-known crafts.')}</p></div>`;
     return;
   }
   const c = MAP.crafts[n];
   const tile = t => `<a class="ctile" href="/app/craft/${encodeURIComponent(t.id)}">${t.img ? `<img src="${t.img}" alt="${esc(t.name)}" width="120" height="120" loading="lazy"${t.credit ? ` title="${esc(t.credit)}"` : ''}>` : `<span class="noimg" style="background:${MAP.colors[t.kind] || '#b83a24'}">${esc(t.name.charAt(0))}</span>`}<span class="ct"><b>${esc(t.name)}</b><small>${esc(t.kind)}</small></span></a>`;
   const credits = c ? c.top.filter(t => t.credit) : [];
   panel.innerHTML = `<div class="stbox" role="region" aria-live="polite" aria-label="${esc(n)}">
-    <div class="sthead"><div><h3>${esc(n)}</h3><p class="small">${c ? (HI ? `पाहुन गाइड में ${c.n} शिल्प` : `${c.n} craft${c.n === 1 ? '' : 's'} in the Pahun guide`) : T('Crafts coming soon')}</p></div><button type="button" class="x" aria-label="${T('Close')}">×</button></div>
+    <div class="sthead"><div><h2>${esc(n)}</h2><p class="small">${c ? (HI ? `पाहुन गाइड में ${c.n} शिल्प` : `${c.n} craft${c.n === 1 ? '' : 's'} in the Pahun guide`) : T('Crafts coming soon')}</p></div><button type="button" class="x" aria-label="${T('Close')}">×</button></div>
     ${c ? `<div class="ctiles">${c.top.map(tile).join('')}</div>
     <div class="stfoot"><a class="btn line" href="/app/map">${c.n > c.top.length ? (HI ? `ऐप में सभी ${c.n} देखें` : `See all ${c.n} in the app`) : T('Open the map in the app')}</a></div>
     ${credits.length ? `<p class="credit">${T('Photos from Wikimedia Commons:')} ${credits.map(t => t.src ? `<a href="${esc(t.src)}" target="_blank" rel="noopener">${esc(t.credit.replace('Photo: ', ''))}</a>` : esc(t.credit.replace('Photo: ', ''))).join('; ')}.</p>` : ''}`
