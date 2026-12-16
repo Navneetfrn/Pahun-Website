@@ -1,6 +1,6 @@
 import os
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">'
+FONTS = '<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts/fonts.css">'
 
 NAV = [('index.html', 'Home'), ('artisans.html', 'For artisans'), ('patrons.html', 'For patrons'), ('crafts.html', 'Explore crafts'), ('melas.html', 'Melas and meets'), ('about.html', 'About'), ('/app/', 'Try the app')]
 
@@ -36,7 +36,7 @@ def head(title, desc, search, fn='index.html', extra=''):
 <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#b83a24">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; media-src 'self' blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://*.supabase.co; media-src 'self' blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 {FONTS}
 <link rel="stylesheet" href="css/site.css">
@@ -75,11 +75,11 @@ GETAPP = '''<div class="getapp">
 FOOT = '''</main>
 <footer class="ft"><div class="wrap">
   <div><img src="img/logo.png" srcset="img/logo.png 1x, img/logo@2x.png 2x" alt="pahun" width="120" height="65"><p class="mut">An app connecting India's artisans and patrons, with no middleman. Coming soon to Android and iPhone.</p></div>
-  <div><h4>PAHUN</h4><ul><li><a href="artisans.html">For artisans</a></li><li><a href="patrons.html">For patrons</a></li><li><a href="join.html">Join the waitlist</a></li><li><a href="partners.html">Partner with us</a></li><li><a href="/app/">Try the app</a></li><li><a href="https://admin.pahun.in/" rel="nofollow">Admin</a></li></ul></div>
-  <div><h4>DISCOVER</h4><ul><li><a href="crafts.html">Explore crafts</a></li><li><a href="melas.html">Melas and meets</a></li><li><a href="about.html">About the name</a></li></ul></div>
-  <div><h4>CONTACT</h4><ul><li><a href="mailto:hello@pahun.in">hello@pahun.in</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refunds.html">Refunds</a></li><li><a href="delete-account.html">Delete your account</a></li><li><a href="safety.html">Stay safe from scams</a></li></ul></div>
+  <div><h2>PAHUN</h2><ul><li><a href="artisans.html">For artisans</a></li><li><a href="patrons.html">For patrons</a></li><li><a href="join.html">Join the waitlist</a></li><li><a href="partners.html">Partner with us</a></li><li><a href="/app/">Try the app</a></li><li><a href="https://admin.pahun.in/" rel="nofollow">Admin</a></li></ul></div>
+  <div><h2>DISCOVER</h2><ul><li><a href="crafts.html">Explore crafts</a></li><li><a href="melas.html">Melas and meets</a></li><li><a href="about.html">About the name</a></li></ul></div>
+  <div><h2>CONTACT</h2><ul><li><a href="mailto:hello@pahun.in">hello@pahun.in</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refunds.html">Refunds</a></li><li><a href="delete-account.html">Delete your account</a></li><li><a href="safety.html">Stay safe from scams</a></li></ul></div>
   <div class="approw">
-    <div><h4>GET THE APP</h4><p>Pahun is coming to iPhone and Android. You can use it today in your browser, and install it on your computer or phone from there.</p>
+    <div><h2>GET THE APP</h2><p>Pahun is coming to iPhone and Android. You can use it today in your browser, and install it on your computer or phone from there.</p>
     <details class="webinfo"><summary>How to install the web app</summary><ol>
       <li>On a computer, open <a href="/app/">pahun.in/app</a> in Chrome or Edge and click the install icon at the right of the address bar.</li>
       <li>On Android, open it in Chrome, tap the ⋮ menu, then Add to home screen.</li>
@@ -558,7 +558,7 @@ page('melas.html', 'Pahun melas and meets',
 ab = f'''
 <section class="wrap" style="padding-block:clamp(36px,5vw,72px) 0">
   <div class="name">
-    <div><p class="tag" style="margin-bottom:14px">ABOUT PAHUN</p>{DICT}</div>
+    <div><p class="tag" style="margin-bottom:14px">ABOUT PAHUN</p>{DICT.replace('<p class="hw">', '<h1 class="hw">', 1).replace('</span></p>', '</span></h1>', 1)}</div>
     <p>The word comes from Maithili, the language of Mithila in Bihar, home of Madhubani painting. That is the spirit of the app: every patron is welcomed into the maker's world, and every maker is honoured for their craft.</p>
   </div>
   {tassels()}
@@ -599,8 +599,8 @@ jn = f'''
     <h1 style="margin-top:14px">Be among the first on Pahun.</h1>
     <p class="lede">Pahun opens soon on Android and iPhone. Join as a patron to hear the moment it opens, or as an artisan and our team will get in touch about your craft.</p>
     <div class="g2" style="margin-top:30px;max-width:560px">
-      <div><h3>Patrons</h3><p class="mut">Follow artisans, read the story of each piece, and buy, gift or pre-order directly. <a href="patrons.html">Learn more</a></p></div>
-      <div><h3>Artisans</h3><p class="mut">Your own page, your own prices, paid in rupees, with payment held until delivery. <a href="artisans.html">Learn more</a></p></div>
+      <div><h2 class="h3">Patrons</h2><p class="mut">Follow artisans, read the story of each piece, and buy, gift or pre-order directly. <a href="patrons.html">Learn more</a></p></div>
+      <div><h2 class="h3">Artisans</h2><p class="mut">Your own page, your own prices, paid in rupees, with payment held until delivery. <a href="artisans.html">Learn more</a></p></div>
     </div>
   </div>
   <div>{tassels()}{waitlist('patron')}</div>

@@ -25,7 +25,7 @@ Shared files: `css/site.css`, `js/site.js` (navigation, endless screen carousel,
 
 Edit the HTML files directly, or edit `tools/build.py` (which writes all seven pages with a shared header and footer) and run `python3 tools/build.py`.
 
-Brand colours: #B83A24 (terracotta), #F7F5F0 (background), #EFECE4 (panels). Fonts: Fraunces, Inter, Montserrat (Google Fonts).
+Brand colours: #B83A24 (terracotta), #F7F5F0 (background), #EFECE4 (panels). Fonts: Fraunces, Inter, Montserrat, self-hosted in `fonts/` (SIL Open Font License; `fonts/fonts.css`).
 
 ## Before launch
 - Forms: fill in `js/config.js` (Supabase address, publishable key, Cloudflare Turnstile site key). Sign-ups and applications then reach admin.pahun.in. Until then they stay only in the visitor's browser.
@@ -35,3 +35,8 @@ Brand colours: #B83A24 (terracotta), #F7F5F0 (background), #EFECE4 (panels). Fon
 pahun.in is served by **GitHub Pages** from the `main` branch of this repository (the `CNAME` file holds the domain). Every push to `main` goes live in a minute or two. No build step. Keep the empty `.nojekyll` file: without it GitHub runs Jekyll, which drops the app's `_expo/` folder.
 
 `.htaccess` (Apache/GoDaddy) and `_headers` / `_redirects` (Netlify, Cloudflare Pages) are kept in case the site moves; GitHub Pages ignores them, so security headers there are not set.
+
+## Checks and publishing
+- `python3 tools/check.py` checks one H1 per page, links, image alt text and fonts. CI runs it on every pull request, and also checks that the pages match `tools/build.py`.
+- `pahun.in/get` is the one link for printed QR codes: `js/get.js` sends phones to their store once the store links are filled in there.
+- `.github/workflows/pages.yml` publishes the site without `README.md`, `tools/`, `.htaccess`, `_headers` and `_redirects`. It needs Settings > Pages > Source set to "GitHub Actions".
