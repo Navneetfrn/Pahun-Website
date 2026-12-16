@@ -42,6 +42,9 @@
       /* Nothing scrolls sideways; the app fills the visible screen as phone toolbars show and hide. */
       html, body { overflow-x: hidden; }
       @supports (height: 100dvh) { html:not(.pahun-desktop) body, html:not(.pahun-desktop) #root { height: 100dvh; } }
+      /* Like a phone app: lists scroll with a finger, wheel or keys, but no scrollbar is drawn. */
+      * { scrollbar-width: none; -ms-overflow-style: none; }
+      *::-webkit-scrollbar { display: none; width: 0; height: 0; }
       /* Keep a visible focus ring for keyboard and switch users. */
       [role="button"]:focus-visible, [role="tab"]:focus-visible, [role="link"]:focus-visible, [role="checkbox"]:focus-visible, [role="switch"]:focus-visible, [tabindex]:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
         outline: 3px solid #B83A24 !important; outline-offset: 2px; }
@@ -75,7 +78,7 @@
       .pf-screen { width: 100%; height: 100%; border: 0; border-radius: 42px; background: #F7F5F0; display: block; }
       @media (max-width: 980px) { .pf-side { display: none; } }</style>
     <script>(function(){
-  var R='0d0615a33aea', K='pahun-reloaded-at';
+  var R='069d8aa8c225', K='pahun-reloaded-at';
   function check(){
     if (!window.fetch) return;
     fetch('/app/version.json?t=' + Date.now(), { cache: 'no-store' })
@@ -102,7 +105,7 @@
   <script>
 (function () {
   if (window.__PAHUN_NOT_FOUND__) return;
-  var srcs = ["/app/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js","/app/_expo/static/js/web/__common-a49cd809435a8d6aeb8d850cb093ce97.js","/app/_expo/static/js/web/entry-dbf33bef584ddfbb2eefdade1f112dfa.js"];
+  var srcs = ["/app/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js","/app/_expo/static/js/web/__common-a13e15ddf7d1151d088b74fb8e7b4674.js","/app/_expo/static/js/web/entry-f8d8e602ae1515c67ccf307985971486.js"];
   var framed = window.self !== window.top;
   var wide = window.matchMedia('(min-width: 700px) and (min-height: 560px) and (hover: hover)').matches;
   var off = /[?&]frame=0\b/.test(location.search);
