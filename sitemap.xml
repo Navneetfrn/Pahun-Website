@@ -14,6 +14,9 @@
   <url><loc>https://pahun.in/delete-account.html</loc><priority>0.3</priority></url>
   <url><loc>https://pahun.in/safety.html</loc><priority>0.7</priority></url>
   <url><loc>https://pahun.in/get.html</loc><priority>0.7</priority></url>
+  <url><loc>https://pahun.in/story-madhubani.html</loc><priority>0.7</priority></url>
+  <url><loc>https://pahun.in/story-privacy.html</loc><priority>0.7</priority></url>
+  <url><loc>https://pahun.in/stories.html</loc><priority>0.7</priority></url>
   <url><loc>https://pahun.in/hi/</loc><priority>0.5</priority></url>
   <url><loc>https://pahun.in/hi/artisans.html</loc><priority>0.5</priority></url>
   <url><loc>https://pahun.in/hi/patrons.html</loc><priority>0.5</priority></url>
@@ -24,5 +27,8 @@
   <url><loc>https://pahun.in/hi/partners.html</loc><priority>0.5</priority></url>
   <url><loc>https://pahun.in/hi/safety.html</loc><priority>0.5</priority></url>
   <url><loc>https://pahun.in/hi/get.html</loc><priority>0.5</priority></url>
+  <url><loc>https://pahun.in/hi/story-madhubani.html</loc><priority>0.5</priority></url>
+  <url><loc>https://pahun.in/hi/story-privacy.html</loc><priority>0.5</priority></url>
+  <url><loc>https://pahun.in/hi/stories.html</loc><priority>0.5</priority></url>
   <url><loc>https://pahun.in/app/</loc><priority>0.8</priority></url>
 </urlset>

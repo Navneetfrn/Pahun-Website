@@ -285,6 +285,16 @@ if (risk) {
     <p class="add"><a href="join.html#artisan">${HI ? `${esc(c.name)} बनाने वाले किसी को जानते हैं? उन्हें पाहुन के बारे में बताएँ` : `Know someone who makes ${esc(c.name)}? Tell them about Pahun`}</a></p></details>`).join('');
 }
 
+/* where a visitor came from (tracked links: ?utm_source=whatsapp&utm_medium=share&utm_campaign=...).
+   Kept for this visit only and sent with the waitlist form, so the team sees which channel works. */
+var CAME_FROM = (function () {
+  try {
+    var q = new URLSearchParams(location.search), v = ['utm_source', 'utm_medium', 'utm_campaign'].map(function (k) { return (q.get(k) || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 40); }).filter(Boolean).join('/');
+    if (v) sessionStorage.setItem('pahun-came', v);
+    return sessionStorage.getItem('pahun-came') || '';
+  } catch (e) { return ''; }
+})();
+
 /* waitlist forms */
 $$('.wl').forEach(wl => {
   const fP = wl.querySelector('.fP'), fA = wl.querySelector('.fA'), fH = wl.querySelector('.fH');
@@ -333,13 +343,14 @@ $$('.wl').forEach(wl => {
     err.textContent = m;
     if (m) return;
     d.role = r; d.page = here; d.signedUp = new Date().toString();
+    if (CAME_FROM) d.came = CAME_FROM;
     btn.disabled = true;
     try {
       if (PahunForms.live()) {
         // Artisans go to the partner approvals queue; patrons and hosts to the inbox.
         if (r === 'artisan') {
           await PahunForms.send('apply', { type: 'artisan', name: d.name, phone: (d.cc || '+91') + d.phone, email: d.email, city: d.place, state: d.state,
-            details: { craft: d.craft, language: d.language, village: d.place }, source: 'website', captcha: PahunForms.token(f) });
+            details: { craft: d.craft, language: d.language, village: d.place, came: d.came || undefined }, source: 'website', captcha: PahunForms.token(f) });
         } else {
           await PahunForms.send('collect', { kind: 'contact', topic: 'Waitlist', name: d.name, email: d.email, phone: d.phone,
             message: `Waitlist (${r}): ${Object.entries(d).filter(([k]) => !['name', 'email', 'phone', 'signedUp', 'page', 'cf-turnstile-response'].includes(k)).map(([k, v]) => `${k}: ${v}`).join('; ')}`, captcha: PahunForms.token(f) });

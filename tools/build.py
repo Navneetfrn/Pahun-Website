@@ -2,7 +2,7 @@ import os
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 FONTS = '<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts/fonts.css">'
 
-NAV = [('index.html', 'Home'), ('artisans.html', 'For artisans'), ('patrons.html', 'For patrons'), ('crafts.html', 'Explore crafts'), ('melas.html', 'Melas and meets'), ('about.html', 'About'), ('/app/', 'Try the app')]
+NAV = [('index.html', 'Home'), ('artisans.html', 'For artisans'), ('patrons.html', 'For patrons'), ('crafts.html', 'Explore crafts'), ('melas.html', 'Melas and meets'), ('stories.html', 'Stories'), ('about.html', 'About'), ('/app/', 'Try the app')]
 
 SITE = 'https://pahun.in'
 
@@ -76,7 +76,7 @@ FOOT = '''</main>
 <footer class="ft"><div class="wrap">
   <div><img src="img/logo.png" srcset="img/logo.png 1x, img/logo@2x.png 2x" alt="pahun" width="120" height="65"><p class="mut">An app connecting India's artisans and patrons, with no middleman. Coming soon to Android and iPhone.</p></div>
   <div><h2>PAHUN</h2><ul><li><a href="artisans.html">For artisans</a></li><li><a href="patrons.html">For patrons</a></li><li><a href="join.html">Join the waitlist</a></li><li><a href="partners.html">Partner with us</a></li><li><a href="/app/">Try the app</a></li><li><a href="https://admin.pahun.in/" rel="nofollow">Admin</a></li></ul></div>
-  <div><h2>DISCOVER</h2><ul><li><a href="crafts.html">Explore crafts</a></li><li><a href="melas.html">Melas and meets</a></li><li><a href="about.html">About the name</a></li></ul></div>
+  <div><h2>DISCOVER</h2><ul><li><a href="stories.html">Stories</a></li><li><a href="crafts.html">Explore crafts</a></li><li><a href="melas.html">Melas and meets</a></li><li><a href="about.html">About the name</a></li></ul></div>
   <div><h2>CONTACT</h2><ul><li><a href="mailto:hello@pahun.in">hello@pahun.in</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refunds.html">Refunds</a></li><li><a href="delete-account.html">Delete your account</a></li><li><a href="safety.html">Stay safe from scams</a></li></ul></div>
   <div class="approw">
     <div><h2>GET THE APP</h2><p>Pahun is coming to iPhone and Android. You can use it today in your browser, and install it on your computer or phone from there.</p>
@@ -607,10 +607,11 @@ jn = f'''
 </section>
 '''
 page('join.html', 'Join the Pahun waitlist',
-     "Join the Pahun waitlist as a patron or an artisan.",
+     "Join the Pahun waitlist as a patron or an artisan. Be among the first to buy from, and sell to, real makers.",
      'A waitlist page for the Pahun app with a hanging sign-up card. Visitors choose patron or artisan and fill in a short form; patrons give name, email, country and favourite crafts, artisans give phone, craft, language, village and state. Like an early-access sign-up page.',
      jn)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pages_more.py')).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stories.py')).read())
 
 # ---------------- sitemap.xml and robots.txt ----------------
 LOW = {'privacy.html', 'terms.html', 'refunds.html', 'delete-account.html'}

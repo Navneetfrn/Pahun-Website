@@ -43,7 +43,7 @@ pt = '''
 </section>
 '''
 page('partners.html', 'Partner with Pahun',
-     'Apply to deliver, refer, advertise or stock handmade work with Pahun.',
+     "Partner with Pahun as a craft collective, mela organiser, courier, agent or shop, and help India's artisans reach patrons.",
      'A partner application page for Pahun: delivery partners, agents, advertisers, shops and collectives fill in a short form that the Pahun team reviews. Like a B2B partner sign-up page.',
      pt)
 
@@ -52,7 +52,7 @@ def legal(fn, title, desc, body):
     page(fn, title + ' | Pahun', desc, 'A plain-English legal page of the Pahun website: ' + desc,
          f'<section class="wrap legal" style="max-width:760px;padding:48px 20px"><p class="tag">LAST UPDATED 11 DECEMBER 2026</p><h1>{title}</h1>{body}</section>')
 
-legal('privacy.html', 'Privacy notice', 'What Pahun collects, why, where it is kept, for how long, and your rights.', '''
+legal('privacy.html', 'Privacy notice', 'What Pahun collects, why, where it is kept, for how long, and your rights under India\'s data protection law.', '''
 <p>Pahun (“we”) is run by Techshy Private Limited, 102, Avanti, IIT Delhi, Hauz Khas, New Delhi 110016, India, which runs the Pahun app and pahun.in. This notice explains what personal data we collect and what we do with it, under India's Digital Personal Data Protection Act, 2023. Questions or requests: <a href="mailto:privacy@pahun.in">privacy@pahun.in</a>.</p>
 <h2>What we collect</h2>
 <ul>
@@ -82,14 +82,14 @@ legal('privacy.html', 'Privacy notice', 'What Pahun collects, why, where it is k
 <li>App error reports: 90 days. Server logs: up to 365 days. Notification history: 30 days. Partner applications that are not approved: 2 years.</li>
 </ul>
 <h2>Your rights</h2>
-<p>You can see and correct your data in the app, withdraw consent (for example switch off notifications), and delete your account from the app (Settings → Delete account) or from <a href="delete-account.html">this page</a>. You can also ask us for a summary of your data or raise a grievance with our Grievance Officer, Navneet Kumar (Techshy Private Limited, 102, Avanti, IIT Delhi, Hauz Khas, New Delhi 110016), at <a href="mailto:privacy@pahun.in">privacy@pahun.in</a>; we acknowledge within 24 hours and reply within 30 days. If you are not satisfied you may complain to the Data Protection Board of India.</p>
+<p>In the app, <b>Profile → Help &amp; account → Your data</b> lets you download everything we keep about you, correct it, name a nominee, withdraw consent, ask us to erase data or make a complaint, and see the answers. You can also switch off notifications, and delete your account from the app (Settings → Delete account) or from <a href="delete-account.html">this page</a>. You can also ask us for a summary of your data or raise a grievance with our Grievance Officer, Navneet Kumar (Techshy Private Limited, 102, Avanti, IIT Delhi, Hauz Khas, New Delhi 110016), at <a href="mailto:privacy@pahun.in">privacy@pahun.in</a>; we acknowledge within 24 hours and reply within 30 days. If you are not satisfied you may complain to the Data Protection Board of India.</p>
 <h2>Children</h2>
 <p>Pahun is for people aged 18 and over. We do not knowingly collect data from children.</p>
 <h2>Security and breaches</h2>
 <p>Data is encrypted in transit, each person's records are locked to them in the database, staff need a password and a second sign-in step, and every staff action is logged. If a breach affects you, we will tell you and the Data Protection Board as the law requires.</p>
 ''')
 
-legal('terms.html', 'Terms of use', 'The rules for using Pahun as a patron, artisan or partner.', '''
+legal('terms.html', 'Terms of use', "The terms of use for the Pahun app and pahun.in: accounts, orders, held payments, artisans' pages and your rights.", '''
 <p>By using Pahun you agree to these terms. If you do not agree, please do not use the app or the website.</p>
 <h2>Who can use Pahun</h2><p>You must be 18 or older and give true details. One person, one account. Artisans and partners are checked by our team before they can sell or work with us.</p>
 <h2>Buying</h2><p>Prices are set by artisans and shown in rupees (other currencies are estimates). When you pay, Pahun holds the money and releases the artisan's share when you confirm delivery, or 7 days after the courier marks it delivered. Pahun keeps a platform fee from each sale, shown at checkout. Handmade pieces vary a little from their photos; that is not a defect.</p>
@@ -99,7 +99,7 @@ legal('terms.html', 'Terms of use', 'The rules for using Pahun as a patron, arti
 <h2>Changes and law</h2><p>We may update these terms and will tell you in the app before big changes take effect. Indian law applies; courts in India have jurisdiction. Contact: <a href="mailto:hello@pahun.in">hello@pahun.in</a>.</p>
 ''')
 
-legal('refunds.html', 'Refunds and cancellations', 'When you can cancel, return or get your money back on Pahun.', '''
+legal('refunds.html', 'Refunds and cancellations', 'Pahun refund and cancellation rules: when you can cancel, how held payments are refunded, and how long it takes.', '''
 <p>Your payment is held by Pahun until you confirm delivery, so you are protected if something goes wrong.</p>
 <h2>Cancelling</h2><p>You can cancel an order for a full refund until the artisan marks it packed. Made-to-order and personalised pieces can be cancelled only before the artisan starts work.</p>
 <h2>Damaged, wrong or not delivered</h2><p>Tell us within 48 hours of delivery with photos, from the order page or at <a href="mailto:hello@pahun.in">hello@pahun.in</a>. We hold the payment while we check, and refund in full, replace, or arrange a return at our cost.</p>
@@ -107,9 +107,9 @@ legal('refunds.html', 'Refunds and cancellations', 'When you can cancel, return 
 <h2>How refunds are paid</h2><p>To the same card, UPI or bank account, within 5–7 working days of approval (banks may take longer for international cards).</p>
 ''')
 
-legal('delete-account.html', 'Delete your Pahun account', 'How to delete your Pahun account and data.', '''
+legal('delete-account.html', 'Delete your Pahun account', 'How to delete your Pahun account from the app or by email, what is removed, and the little we must keep by law.', '''
 <h2>From the app (fastest)</h2>
-<ol><li>Open Pahun and sign in.</li><li>Go to Profile → Settings → <b>Delete account</b>.</li><li>Confirm. If you signed in more than 10 minutes ago, the app asks you to sign in again first.</li></ol>
+<ol><li>Open Pahun and sign in.</li><li>Go to Profile → Help &amp; account → <b>Delete account</b>.</li><li>Confirm. If you signed in more than 10 minutes ago, the app asks you to sign in again first.</li></ol>
 <p>Your profile, artisan page, uploads, follows, requests and notification tokens are deleted straight away. Order and payment records are kept for 8 years because tax law requires it, with your name and phone removed.</p>
 <h2>Without the app</h2>
 <p>Send the request below from the phone number or email on your account. We will confirm it is you and delete the account within 30 days.</p>
@@ -154,7 +154,7 @@ page('safety.html', 'Stay safe from scams | Pahun',
 # One link for printed QR codes and posters. js/get.js sends Android and iPhone visitors to their
 # store once the store links are set there; until then everyone sees this page.
 page('get.html', 'Get the Pahun app',
-     'Get Pahun on Android or iPhone, or use it today in your browser.',
+     "Get the Pahun app for Android or iPhone, or open it in your browser today. Connect with India's artisans directly.",
      'A short page of the Pahun website that sends phones to the right app store, and shows store badges and an Open in browser button to everyone else. Like a download landing page.',
      '''<section class="wrap getpage" style="max-width:760px;padding:64px 20px;text-align:center">
   <p class="tag">GET THE APP</p>
