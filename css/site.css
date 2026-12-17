@@ -31,7 +31,7 @@ p{margin:0}
 .hd .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
 .hd .logo img{height:54px;width:auto}
 .nav{display:flex;gap:4px;margin-left:auto;align-items:center}
-.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:0 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px;white-space:nowrap}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:0 10px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px;white-space:nowrap}
 .nav a:hover{background:var(--soft)}
 .nav a[aria-current=page]{color:var(--red)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;font-size:16px}
@@ -41,7 +41,7 @@ p{margin:0}
 .btn.line:hover{border-color:var(--red);color:var(--red)}
 .hd .btn{min-height:42px;padding:0 16px;font-size:15px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-@media(max-width:900px){.hd .wrap{flex-wrap:wrap;gap:0 12px;padding-top:8px}.hd .btn{margin-left:auto}.nav{order:3;width:100%;margin:0 -12px;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.hd .logo img{height:46px}}
+@media(max-width:1240px){.hd .wrap{flex-wrap:wrap;gap:0 12px;padding-top:8px}.hd .btn{margin-left:auto}.nav{order:3;width:100%;margin:0 -12px;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.hd .logo img{height:46px}}
 
 /* thread with tassels */
 .thread{display:block;width:100%;height:70px;overflow:visible}
@@ -319,7 +319,7 @@ p{margin:0}
 .lang{flex:none;display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:21px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 .lang:hover{border-color:var(--red);color:var(--red)}
 .hd .wrap .lang{margin-left:4px}
-@media(max-width:900px){.hd .lang{margin-left:auto;min-height:38px}.hd .lang + .btn{margin-left:0}}
+@media(max-width:1240px){.hd .lang{margin-left:auto;min-height:38px}.hd .lang + .btn{margin-left:0}}
 html[lang=hi] body{font-family:Inter,"Noto Sans Devanagari","Nirmala UI","Mangal",system-ui,sans-serif}
 html[lang=hi] h1,html[lang=hi] h2,html[lang=hi] h3{font-family:Fraunces,"Noto Serif Devanagari","Noto Sans Devanagari","Nirmala UI",Georgia,serif;line-height:1.25}
 
@@ -330,3 +330,17 @@ html[lang=hi] h1,html[lang=hi] h2,html[lang=hi] h3{font-family:Fraunces,"Noto Se
 .loopwrap.inset .prev{left:-14px}
 .loopwrap.inset .next{right:-14px}
 .getpage .getapp{justify-content:center}
+/* stories (blog) */
+.storycard{display:flex;flex-direction:column;gap:8px;color:inherit;text-decoration:none;overflow:hidden;padding:0 0 22px}
+.storycard>*:not(img):not(.storyph){padding-inline:22px}
+.storycard img,.storyph{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--line)}
+.storyph{background:var(--soft)}
+.storycard h2{font-size:1.25rem;line-height:1.3}
+.storycard:hover h2{color:var(--red)}
+.storyfig{float:right;width:240px;margin:8px 0 16px 24px}
+.storyfig img{width:240px;height:240px;border-radius:14px}
+.storyfig figcaption{font-size:12px;color:var(--mut);margin-top:6px}
+.story h2{clear:none}
+@media(max-width:560px){.storyfig{float:none;margin:20px auto}}
+.story .tag a{color:inherit}
+.story .more{margin-top:36px}
