@@ -9,7 +9,8 @@ SITE = 'https://pahun.in'
 def url_of(fn):
     return SITE + '/' if fn == 'index.html' else f'{SITE}/{fn}'
 
-def head(title, desc, search, fn='index.html', extra=''):
+def head(title, desc, search, fn='index.html', extra='', og=None):
+    og = og or ('img/og-image.jpg', 1200, 630)
     url = url_of(fn)
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -21,9 +22,9 @@ def head(title, desc, search, fn='index.html', extra=''):
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://pahun.in/img/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://pahun.in/{og[0]}">
+<meta property="og:image:width" content="{og[1]}">
+<meta property="og:image:height" content="{og[2]}">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="{url}">
 <link rel="canonical" href="{url}">
@@ -191,9 +192,9 @@ def waitlist(role='patron', tabs=True, title='Join the waitlist', sub='Be among 
 
 PAGES = []
 
-def page(fn, title, desc, search, body, extra=''):
+def page(fn, title, desc, search, body, extra='', og=None):
     PAGES.append(fn)
-    open(os.path.join(OUT, fn), 'w').write(head(title, desc, search, fn, extra) + body + FOOT)
+    open(os.path.join(OUT, fn), 'w').write(head(title, desc, search, fn, extra, og) + body + FOOT)
 
 DICT = '''<div class="dict" role="group" aria-label="Dictionary entry: pahun">
     <p class="hw"><dfn lang="en">pahun</dfn> <span class="dev" lang="hi">(पाहुन)</span></p>

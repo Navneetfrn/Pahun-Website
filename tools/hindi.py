@@ -15,9 +15,11 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 DICT = os.path.join(ROOT, 'tools', 'hi.json')
 PAGES = ['index.html', 'artisans.html', 'patrons.html', 'crafts.html', 'melas.html', 'about.html', 'join.html',
          'partners.html', 'safety.html', 'privacy.html', 'terms.html', 'refunds.html', 'delete-account.html', 'get.html',
-         'stories.html', 'story-madhubani.html', 'story-privacy.html']
+         'stories.html', 'story-madhubani.html', 'story-privacy.html',
+         'story-mithila-painting-exhibition-delhi.html', 'story-moradabad-brass.html', 'story-swamimalai-bronze.html', 'story-konark-stone-carving.html', 'story-saharanpur-wood-carving.html', 'story-indian-wooden-toys.html', 'story-agra-marble-inlay.html', 'story-rajasthan-marble-craft.html', 'story-zari-zardozi-embroidery.html', 'story-kashmiri-crewel-embroidery.html', 'story-kathputli-puppets.html', 'story-durga-in-indian-folk-art.html', 'story-pattachitra.html', 'story-jaipur-blue-pottery.html', 'story-what-is-a-gi-tag.html', 'story-national-handicrafts-week.html', 'story-delhi-crafts-melas.html', 'story-handmade-vs-machine-made.html', 'story-indian-wood-carving.html', 'story-brass-idols.html']
 # Legal pages keep their English text (a lawyer must approve any translation); only the menus change.
-LEGAL = {'privacy.html', 'terms.html', 'refunds.html', 'story-madhubani.html', 'story-privacy.html'}
+LEGAL = {'privacy.html', 'terms.html', 'refunds.html', 'story-madhubani.html', 'story-privacy.html',
+         'story-mithila-painting-exhibition-delhi.html', 'story-moradabad-brass.html', 'story-swamimalai-bronze.html', 'story-konark-stone-carving.html', 'story-saharanpur-wood-carving.html', 'story-indian-wooden-toys.html', 'story-agra-marble-inlay.html', 'story-rajasthan-marble-craft.html', 'story-zari-zardozi-embroidery.html', 'story-kashmiri-crewel-embroidery.html', 'story-kathputli-puppets.html', 'story-durga-in-indian-folk-art.html', 'story-pattachitra.html', 'story-jaipur-blue-pottery.html', 'story-what-is-a-gi-tag.html', 'story-national-handicrafts-week.html', 'story-delhi-crafts-melas.html', 'story-handmade-vs-machine-made.html', 'story-indian-wood-carving.html', 'story-brass-idols.html'}
 # (Stories posts also keep their English text until each post has a Hindi version.)
 BLOCK = {'address', 'article', 'aside', 'blockquote', 'details', 'div', 'dl', 'fieldset', 'figure', 'footer', 'form',
          'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'hr', 'li', 'main', 'nav', 'ol', 'p', 'section', 'table', 'ul',
