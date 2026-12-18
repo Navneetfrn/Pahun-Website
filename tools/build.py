@@ -2,7 +2,7 @@ import os
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 FONTS = '<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts/fonts.css">'
 
-NAV = [('index.html', 'Home'), ('artisans.html', 'For artisans'), ('patrons.html', 'For patrons'), ('crafts.html', 'Explore crafts'), ('melas.html', 'Melas and meets'), ('stories.html', 'Stories'), ('about.html', 'About'), ('/app/', 'Try the app')]
+NAV = [('artisans.html', 'For artisans'), ('patrons.html', 'For patrons'), ('crafts.html', 'Explore crafts'), ('melas.html', 'Melas and meets'), ('stories.html', 'Stories'), ('about.html', 'About'), ('/app/', 'Try the app')]
 
 SITE = 'https://pahun.in'
 

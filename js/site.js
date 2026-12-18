@@ -61,6 +61,8 @@ const LOVE = ['Madhubani','Pattachitra','Blue pottery','Bidriware','Dhokra','Cha
 /* current page in nav */
 const here = (location.pathname.split('/').pop() || 'index.html');
 $$('.nav a').forEach(a => { if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page'); });
+/* on phones the nav scrolls sideways: bring the current page's link into view */
+{ const nav = document.querySelector('.nav'), cur = nav && nav.querySelector('a[aria-current]'); if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - nav.offsetLeft - 24; }
 
 /* Endless screen carousel: the screens drift in a loop, like beads on a thread, so there is never an
    empty end. The card in the middle faces you; the rest turn away a little, as on a wheel.
@@ -453,7 +455,20 @@ var PahunForms = (function () {
   return { live, send, token, reset };
 })();
 
-/* Reduced motion: the looping intro film stays on its first frame. */
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
-}
+/* Looping intro film: reduced motion shows its finished still (the first frame is blank);
+   otherwise a pause button lets anyone stop it (WCAG 2.2.2). */
+document.querySelectorAll('video[autoplay]').forEach((v) => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    v.removeAttribute('autoplay'); v.pause();
+    if (v.poster) { const i = new Image(); i.src = v.poster; i.alt = v.getAttribute('aria-label') || ''; v.replaceWith(i); }
+    return;
+  }
+  const box = v.parentElement; if (!box || !box.classList.contains('film')) return;
+  const hi = document.documentElement.lang === 'hi';
+  const icon = { pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>', play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>' };
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'pp';
+  const show = () => { const on = !v.paused; b.innerHTML = on ? icon.pause : icon.play; b.setAttribute('aria-label', on ? (hi ? 'एनिमेशन रोकें' : 'Pause the animation') : (hi ? 'एनिमेशन चलाएँ' : 'Play the animation')); };
+  b.addEventListener('click', () => { if (v.paused) v.play(); else v.pause(); });
+  v.addEventListener('play', show); v.addEventListener('pause', show);
+  box.appendChild(b); show();
+});
