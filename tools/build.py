@@ -493,6 +493,23 @@ EV = [
   ('November to February', 'Every winter', 'Rann Utsav', 'Dhordo, Kutch, Gujarat', 'Kutch embroidery, Ajrakh and Rogan in the tent city on the white desert.'),
   ('Late February', 'Every year', 'Taj Mahotsav', 'Agra, Uttar Pradesh', 'Ten days of crafts, food and music at Shilpgram near the Taj Mahal.'),
 ]
+# One-off exhibitions and events with real dates. The page is built with each one under "On now and
+# coming up" or "Past events" as of the build day; js/site.js moves it to Past by itself the day after
+# it ends, so nothing has to be rebuilt. Photos are the Pahun team's own, taken at each event.
+import datetime as _dt
+DATED = [
+  ('2026-12-04', '2027-03-21', '4 Dec 2026 to 21 Mar 2027', 'Doyennes of Mithila Painting', 'National Museum, Janpath, New Delhi',
+   'From mud walls to paper, 1970s. India Biennale \'26, Ajanta Gallery, 1st floor. Open 10 am to 9 pm.', 'img/mela-mithila.jpg', 'The stone gateway in the National Museum garden'),
+  ('2026-12-08', '2026-12-14', '8 to 14 Dec 2026', 'Cottage Celebrating Handicraft Week', 'Central Cottage Industries Emporium, Janpath, New Delhi',
+   'A week of handicrafts from across India: stone inlay, brass, carved wood and textiles.', 'img/mela-cottage.jpg', 'Marble inlay plates at the Cottage'),
+]
+_today = _dt.date.today().isoformat()
+def _dated(a, b, w, n, p, d, img, alt):
+    st = 'Ended' if b < _today else 'On now' if a <= _today else 'Coming up'
+    return (f'<div class="ev dated" data-start="{a}" data-end="{b}"><img src="{img}" alt="{alt}" loading="lazy" width="96" height="96">'
+            f'<p class="when">{w}<small>{st}</small></p><div><h3>{n}</h3><p>{p}. {d}</p></div></div>')
+dnow = ''.join(_dated(*x) for x in sorted(DATED) if x[1] >= _today)
+dpast = ''.join(_dated(*x) for x in sorted(DATED, key=lambda x: x[1], reverse=True) if x[1] < _today)
 evs = ''.join(f'<div class="ev"><p class="when">{w}<small>{r}</small></p><div><h3>{n}</h3><p>{p}. {d}</p></div><a class="btn line" href="join.html#patron">Remind me</a></div>' for w, r, n, p, d in EV)
 mel = f'''
 <section class="wrap hero">
@@ -541,6 +558,13 @@ mel = f'''
     </ol>
   </div>
   {waitlist('host', tabs=False, title='Organise a city meet or class', sub='Tell us your city. We will help you set it up when Pahun opens.')}
+</div></section>
+
+<section class="band white" id="events"><div class="wrap">
+  <div class="head"><div><h2>Exhibitions and events</h2><p class="lede">Craft exhibitions and one-off events the Pahun team has been to. When one is over it moves to past events.</p></div></div>
+  <div class="events" id="ev-now"{' hidden' if not dnow else ''}>{dnow}</div>
+  <h3 class="evpast" id="ev-past-h"{' hidden' if not dpast else ''}>Past events</h3>
+  <div class="events" id="ev-past"{' hidden' if not dpast else ''}>{dpast}</div>
 </div></section>
 
 <section class="band" id="fairs"><div class="wrap">

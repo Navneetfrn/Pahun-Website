@@ -32,7 +32,10 @@ var HIJS = {
 "No craft matches yet.": "अभी कोई शिल्प नहीं मिला।",
 "Artisans:": "कारीगर:",
 "Critically endangered": "गंभीर रूप से संकटग्रस्त",
-"Endangered": "संकटग्रस्त"
+"Endangered": "संकटग्रस्त",
+"Ended": "समाप्त",
+"On now": "अभी चल रहा है",
+"Coming up": "जल्द आ रहा है"
 };
 var T = s => (HI && HIJS[s]) || s;
 {
@@ -153,6 +156,25 @@ $$('.loop').forEach(loop => {
   // screens that load later can change nothing in width, but fonts can shift captions: measure again once
   addEventListener('load', () => { measure(); paint(); }, { once: true });
 });
+
+/* Exhibitions and events with dates (melas.html): the page was built on some day; on the visitor's own
+   date, move each event that has ended into Past events (latest first) and label the rest. */
+(() => {
+  const now = document.getElementById('ev-now'), past = document.getElementById('ev-past');
+  if (!now || !past) return;
+  const d = new Date(), today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const all = $$('.ev[data-end]', now).concat($$('.ev[data-end]', past));
+  all.forEach(ev => {
+    const over = ev.dataset.end < today;
+    const tag = ev.querySelector('.when small');
+    if (tag) tag.textContent = T(over ? 'Ended' : ev.dataset.start <= today ? 'On now' : 'Coming up');
+    (over ? past : now).appendChild(ev);
+  });
+  $$('.ev', now).sort((a, b) => a.dataset.start.localeCompare(b.dataset.start)).forEach(ev => now.appendChild(ev));
+  $$('.ev', past).sort((a, b) => b.dataset.end.localeCompare(a.dataset.end)).forEach(ev => past.appendChild(ev));
+  now.hidden = !now.children.length;
+  past.hidden = document.getElementById('ev-past-h').hidden = !past.children.length;
+})();
 
 /* share buttons: <div class="share" data-share="text" data-url="..."> */
 $$('[data-share]').forEach(box => {
