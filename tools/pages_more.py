@@ -6,7 +6,7 @@
 pt = '''
 <section class="wrap hero" style="align-items:start">
   <div>
-    <p class="tag">PARTNER WITH PAHUN</p>
+    <p class="tag">Partner with Pahun</p>
     <h1 style="margin-top:14px">Grow with India's artisans.</h1>
     <p class="lede">Deliver orders, bring artisans and patrons to Pahun as an agent, advertise to people who love handmade, or stock artisans' work in your shop.</p>
     <div class="g2" style="margin-top:30px;max-width:560px">
@@ -50,7 +50,7 @@ page('partners.html', 'Partner with Pahun',
 # ---------------- LEGAL ----------------
 def legal(fn, title, desc, body):
     page(fn, title + ' | Pahun', desc, 'A plain-English legal page of the Pahun website: ' + desc,
-         f'<section class="wrap legal" style="max-width:760px;padding:48px 20px"><p class="tag">LAST UPDATED 11 DECEMBER 2026</p><h1>{title}</h1>{body}</section>')
+         f'<section class="wrap legal" style="max-width:760px;padding:48px 20px"><p class="tag">Last updated 11 December 2026</p><h1>{title}</h1>{body}</section>')
 
 legal('privacy.html', 'Privacy notice', 'What Pahun collects, why, where it is kept, for how long, and your rights under India\'s data protection law.', '''
 <p>Pahun (“we”) is run by Techshy Private Limited, 102, Avanti, IIT Delhi, Hauz Khas, New Delhi 110016, India, which runs the Pahun app and pahun.in. This notice explains what personal data we collect and what we do with it, under India's Digital Personal Data Protection Act, 2023. Questions or requests: <a href="mailto:privacy@pahun.in">privacy@pahun.in</a>.</p>
@@ -129,7 +129,7 @@ legal('delete-account.html', 'Delete your Pahun account', 'How to delete your Pa
 page('safety.html', 'Stay safe from scams | Pahun',
      'Pahun will never ask for your OTP, PIN or bank details. How to spot fake Pahun calls and messages, and how to report them.',
      'A plain safety page of the Pahun website warning about fake calls and messages that pretend to be from Pahun, with a list of what Pahun never asks for and how to report a scam.',
-     '''<section class="wrap legal" style="max-width:760px;padding:48px 20px"><p class="tag">STAY SAFE</p>
+     '''<section class="wrap legal" style="max-width:760px;padding:48px 20px"><p class="tag">Stay safe</p>
 <h1>Pahun will never ask for your OTP</h1>
 <p class="lede">Some people pretend to be from Pahun to steal money. Read this before you share anything with a caller.</p>
 <h2>Pahun will never</h2>
@@ -157,7 +157,7 @@ page('get.html', 'Get the Pahun app',
      "Get the Pahun app for Android or iPhone, or open it in your browser today. Connect with India's artisans directly.",
      'A short page of the Pahun website that sends phones to the right app store, and shows store badges and an Open in browser button to everyone else. Like a download landing page.',
      '''<section class="wrap getpage" style="max-width:760px;padding:64px 20px;text-align:center">
-  <p class="tag">GET THE APP</p>
+  <p class="tag">Get the app</p>
   <h1 style="margin:14px 0 12px">Get Pahun on your phone</h1>
   <p class="lede" style="margin:0 auto 28px;max-width:34em">Pahun is coming to iPhone and Android. You can use it today in your browser, and install it on your computer or phone from there.</p>
   ''' + GETAPP + '''

@@ -24,7 +24,7 @@ p{margin:0}
 .white{background:var(--soft);border-block:1px solid var(--line)}
 .mut{color:var(--mut)}
 .lede{font-size:18px;color:var(--mut);max-width:36em;margin-top:16px}
-.tag{font:600 13px/1.3 Montserrat,sans-serif;letter-spacing:.06em;color:var(--navy)}
+.tag{font:600 14px/1.3 Montserrat,sans-serif;letter-spacing:.01em;color:var(--navy)}
 .small{font-size:14px;color:var(--mut)}
 
 /* header */
@@ -244,7 +244,7 @@ p{margin:0}
 .ft{background:var(--card);border-top:1px solid var(--line);font-size:15px}
 .ft .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px;padding-block:44px 28px}
 .ft img{height:64px;width:auto;margin-bottom:10px}
-.ft h2{font:600 13px/1.3 Montserrat,sans-serif;letter-spacing:.04em;margin:0 0 10px;color:var(--navy)}
+.ft h2{font:600 14px/1.3 Montserrat,sans-serif;letter-spacing:.01em;margin:0 0 10px;color:var(--navy)}
 .ft ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .ft a{color:var(--ink);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
 .ft a:hover{color:var(--red)}

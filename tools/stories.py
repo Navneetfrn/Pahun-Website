@@ -25,7 +25,7 @@ for fn, title, desc, pic, alt, credit, section, shown, iso in POSTS:
     fig = (f'<figure class="storyfig"><img src="{pic}" alt="{alt}" width="240" height="240"><figcaption>{credit}</figcaption></figure>' if pic else '')
     body = f'''
 <article class="wrap legal story" style="max-width:760px;padding:48px 20px">
-<p class="tag"><a href="stories.html">STORIES</a> · {section.upper()} · {shown.upper()}</p>
+<p class="tag"><a href="stories.html">Stories</a> · {section} · {shown}</p>
 <h1>{title}</h1>
 <p class="lede">{desc}</p>
 {fig}
@@ -38,14 +38,14 @@ for fn, title, desc, pic, alt, credit, section, shown, iso in POSTS:
 
 _cards = ''.join(
     f'<a class="card storycard" href="{fn}"><img src="{pic or "img/pahun-intro.jpg"}" alt="" width="600" height="{400 if pic else 338}" loading="lazy">'
-    f'<p class="tag">{section.upper()}</p><h2>{title}</h2><p>{desc}</p></a>\n'
+    f'<p class="tag">{section}</p><h2>{title}</h2><p>{desc}</p></a>\n'
     for fn, title, desc, pic, alt, credit, section, shown, iso in POSTS)
 page('stories.html', 'Stories · Pahun',
      "Stories about India's crafts, the artisans who make them, melas worth visiting and how Pahun works.",
      "The Stories page of the Pahun website: a list of posts about India's crafts, artisans, melas and how Pahun works. Like a magazine-style blog index.",
      f'''
 <section class="wrap" style="padding-block:clamp(36px,5vw,72px)">
-<p class="tag">STORIES</p>
+<p class="tag">Stories</p>
 <h1>Stories from the makers' world</h1>
 <p class="lede">Crafts, the people who make them, melas worth visiting, and how Pahun works. New stories every month.</p>
 <div class="g3 stories" style="margin-top:32px">

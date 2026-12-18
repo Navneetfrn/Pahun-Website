@@ -21,7 +21,7 @@ var HIJS = {
 "Add the phone or email on your account": "अपने खाते का फ़ोन या ईमेल लिखें",
 "Map of India. Choose a state to see its crafts.": "भारत का नक्शा। किसी राज्य को चुनें और उसके शिल्प देखें।",
 " · coming soon": " · जल्द आ रहा है",
-"CHOOSE A STATE": "राज्य चुनें",
+"Choose a state": "राज्य चुनें",
 "Each number is how many crafts that state has in the Pahun guide.": "हर संख्या बताती है कि पाहुन गाइड में उस राज्य के कितने शिल्प हैं।",
 "Tap a state on the map to see a few of its best-known crafts.": "नक्शे पर किसी राज्य पर टैप करें और उसके कुछ जाने-माने शिल्प देखें।",
 "Crafts coming soon": "शिल्प जल्द आ रहे हैं",
@@ -248,7 +248,7 @@ function stateMap(box, panel) {
 function showState(panel, n, close) {
   if (!panel) return;
   if (!n) {
-    panel.innerHTML = `<div class="stbox empty"><p class="tag">${T('CHOOSE A STATE')}</p><h2>${T('Each number is how many crafts that state has in the Pahun guide.')}</h2><p class="small">${T('Tap a state on the map to see a few of its best-known crafts.')}</p></div>`;
+    panel.innerHTML = `<div class="stbox empty"><p class="tag">${T('Choose a state')}</p><h2>${T('Each number is how many crafts that state has in the Pahun guide.')}</h2><p class="small">${T('Tap a state on the map to see a few of its best-known crafts.')}</p></div>`;
     return;
   }
   const c = MAP.crafts[n];

@@ -75,11 +75,11 @@ GETAPP = '''<div class="getapp">
 FOOT = '''</main>
 <footer class="ft"><div class="wrap">
   <div><img src="img/logo.png" srcset="img/logo.png 1x, img/logo@2x.png 2x" alt="pahun" width="120" height="65"><p class="mut">An app connecting India's artisans and patrons, with no middleman. Coming soon to Android and iPhone.</p></div>
-  <div><h2>PAHUN</h2><ul><li><a href="artisans.html">For artisans</a></li><li><a href="patrons.html">For patrons</a></li><li><a href="join.html">Join the waitlist</a></li><li><a href="partners.html">Partner with us</a></li><li><a href="/app/">Try the app</a></li><li><a href="https://admin.pahun.in/" rel="nofollow">Admin</a></li></ul></div>
-  <div><h2>DISCOVER</h2><ul><li><a href="stories.html">Stories</a></li><li><a href="crafts.html">Explore crafts</a></li><li><a href="melas.html">Melas and meets</a></li><li><a href="about.html">About the name</a></li></ul></div>
-  <div><h2>CONTACT</h2><ul><li><a href="mailto:hello@pahun.in">hello@pahun.in</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refunds.html">Refunds</a></li><li><a href="delete-account.html">Delete your account</a></li><li><a href="safety.html">Stay safe from scams</a></li></ul></div>
+  <div><h2>Pahun</h2><ul><li><a href="artisans.html">For artisans</a></li><li><a href="patrons.html">For patrons</a></li><li><a href="join.html">Join the waitlist</a></li><li><a href="partners.html">Partner with us</a></li><li><a href="/app/">Try the app</a></li><li><a href="https://admin.pahun.in/" rel="nofollow">Admin</a></li></ul></div>
+  <div><h2>Discover</h2><ul><li><a href="stories.html">Stories</a></li><li><a href="crafts.html">Explore crafts</a></li><li><a href="melas.html">Melas and meets</a></li><li><a href="about.html">About the name</a></li></ul></div>
+  <div><h2>Contact</h2><ul><li><a href="mailto:hello@pahun.in">hello@pahun.in</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refunds.html">Refunds</a></li><li><a href="delete-account.html">Delete your account</a></li><li><a href="safety.html">Stay safe from scams</a></li></ul></div>
   <div class="approw">
-    <div><h2>GET THE APP</h2><p>Pahun is coming to iPhone and Android. You can use it today in your browser, and install it on your computer or phone from there.</p>
+    <div><h2>Get the app</h2><p>Pahun is coming to iPhone and Android. You can use it today in your browser, and install it on your computer or phone from there.</p>
     <details class="webinfo"><summary>How to install the web app</summary><ol>
       <li>On a computer, open <a href="/app/">pahun.in/app</a> in Chrome or Edge and click the install icon at the right of the address bar.</li>
       <li>On Android, open it in Chrome, tap the ⋮ menu, then Add to home screen.</li>
@@ -213,7 +213,7 @@ home = f'''
 {SCAM_STRIP}
 <section class="wrap hero">
   <div>
-    <p class="tag">CONNECTING ARTISANS &amp; PATRONS</p>
+    <p class="tag">Connecting artisans &amp; patrons</p>
     <h1 style="margin-top:14px">Buy straight from the hands that make it.</h1>
     <p class="lede">Pahun is an app that connects India's artisans with patrons around the world, with no middleman. Artisans tell their story, show their craft and sell worldwide. Patrons follow the makers they love, share their stories, and buy, gift or pre-order.</p>
     <div class="btns"><a class="btn red" href="join.html#patron">Join as a patron</a><a class="btn line" href="join.html#artisan">Join as an artisan</a></div>
@@ -247,13 +247,13 @@ home = f'''
 <section class="band"><div class="wrap">
   <div class="g2">
     <div class="card side">
-      <p class="tag" style="color:var(--red)">FOR ARTISANS</p>
+      <p class="tag" style="color:var(--red)">For artisans</p>
       <h2 style="margin-top:10px">Your craft, your story, your price.</h2>
       <ul class="ticks"><li>Your own page with your story, video, awards and the history of your craft</li><li>Sell in India and abroad; you are always paid in rupees</li><li>Payment is held safely until the patron receives your work</li><li>Announce fairs, run classes, and thank the patrons who share your work</li></ul>
       <div class="btns"><a class="btn red" href="artisans.html">How it works for artisans</a></div>
     </div>
     <div class="card side n">
-      <p class="tag">FOR PATRONS</p>
+      <p class="tag">For patrons</p>
       <h2 style="margin-top:10px">Meet the maker before you buy.</h2>
       <ul class="ticks"><li>Follow artisans and see new work as it is made</li><li>Buy, gift with a story card, or pre-order a piece made for you</li><li>Share a maker's story with one link, like pahun.in/shruti</li><li>Know your money goes to the person who made it</li></ul>
       <div class="btns"><a class="btn line" href="patrons.html">How it works for patrons</a></div>
@@ -307,7 +307,7 @@ page('index.html', 'Pahun: connecting artisans and patrons',
 art = f'''
 <section class="wrap hero">
   <div>
-    <p class="tag">FOR ARTISANS</p>
+    <p class="tag">For artisans</p>
     <h1 style="margin-top:14px">Your craft, your story, your price.</h1>
     <p class="lede">Pahun gives every artisan a page of their own, like a shop and a museum label in one. Patrons in India and abroad find you, follow you and buy from you directly. You set your prices and you are always paid in rupees.</p>
     <div class="btns"><a class="btn red" href="#join">Join as an artisan</a><a class="btn line" href="#how">How joining works</a></div>
@@ -387,7 +387,7 @@ page('artisans.html', 'Pahun for artisans',
 pat = f'''
 <section class="wrap hero">
   <div>
-    <p class="tag">FOR PATRONS</p>
+    <p class="tag">For patrons</p>
     <h1 style="margin-top:14px">Meet the maker before you buy.</h1>
     <p class="lede">On Pahun you follow artisans, not brands. Every piece comes with the story of why it was made and what its symbols mean, and your money goes to the person who made it.</p>
     <div class="btns"><a class="btn red" href="#join">Join as a patron</a><a class="btn line" href="crafts.html">Explore crafts</a></div>
@@ -449,7 +449,7 @@ page('patrons.html', 'Pahun for patrons',
 # ---------------- CRAFTS ----------------
 cr = f'''
 <section class="wrap" style="padding-block:clamp(28px,4vw,52px) 8px">
-  <p class="tag">LEARN</p>
+  <p class="tag">Learn</p>
   <h1 style="margin-top:14px;max-width:16em">Explore India's crafts, state by state</h1>
   <p class="lede">The Pahun guide covers <span data-count="gi">419</span> GI-registered crafts. Each state shows a photo of one of its crafts, and the number is how many crafts it has. Choose a state to see a few of them.</p>
 </section>
@@ -497,7 +497,7 @@ evs = ''.join(f'<div class="ev"><p class="when">{w}<small>{r}</small></p><div><h
 mel = f'''
 <section class="wrap hero">
   <div>
-    <p class="tag">MELAS, CLASSES AND CITY MEETS</p>
+    <p class="tag">Melas, classes and city meets</p>
     <h1 style="margin-top:14px">Meet the makers at melas, in classes and in your city.</h1>
     <p class="lede">Craft has always been sold face to face. On Pahun, melas come back every year with a reminder for the ones you care about, artisans teach classes in your city, and patrons organise city meets where everyone can meet a maker.</p>
     <div class="btns"><a class="btn red" href="#meets">Organise a city meet</a><a class="btn line" href="#fairs">See the mela calendar</a></div>
@@ -517,7 +517,7 @@ mel = f'''
 <section class="band" id="classes"><div class="wrap split">
   <div class="phones" style="max-width:520px">{shot('class', 'Booking a seat at a class')}{shot('learn', 'Learn screen')}</div>
   <div>
-    <p class="tag">OFFLINE CLASSES</p>
+    <p class="tag">Offline classes</p>
     <h2 style="margin-top:10px">Learn the craft from the person who makes it</h2>
     <ol class="steps">
       <li><b>An artisan asks for a class</b><p>They choose the city and how many seats.</p></li>
@@ -531,7 +531,7 @@ mel = f'''
 
 <section class="band white" id="meets"><div class="wrap split" style="align-items:start">
   <div>
-    <p class="tag">CITY MEETS</p>
+    <p class="tag">City meets</p>
     <h2 style="margin-top:10px">Organised by patrons, for patrons</h2>
     <ol class="steps">
       <li><b>Anyone can organise one</b><p>Pick a place and a date in your city, at home, in a gallery or at the office.</p></li>
@@ -558,7 +558,7 @@ page('melas.html', 'Pahun melas and meets',
 ab = f'''
 <section class="wrap" style="padding-block:clamp(36px,5vw,72px) 0">
   <div class="name">
-    <div><p class="tag" style="margin-bottom:14px">ABOUT PAHUN</p>{DICT.replace('<p class="hw">', '<h1 class="hw">', 1).replace('</span></p>', '</span></h1>', 1)}</div>
+    <div><p class="tag" style="margin-bottom:14px">About Pahun</p>{DICT.replace('<p class="hw">', '<h1 class="hw">', 1).replace('</span></p>', '</span></h1>', 1)}</div>
     <p>The word comes from Maithili, the language of Mithila in Bihar, home of Madhubani painting. That is the spirit of the app: every patron is welcomed into the maker's world, and every maker is honoured for their craft.</p>
   </div>
   {tassels()}
@@ -595,7 +595,7 @@ page('about.html', 'About Pahun',
 jn = f'''
 <section class="wrap hero" style="align-items:start">
   <div>
-    <p class="tag">JOIN THE WAITLIST</p>
+    <p class="tag">Join the waitlist</p>
     <h1 style="margin-top:14px">Be among the first on Pahun.</h1>
     <p class="lede">Pahun opens soon on Android and iPhone. Join as a patron to hear the moment it opens, or as an artisan and our team will get in touch about your craft.</p>
     <div class="g2" style="margin-top:30px;max-width:560px">
